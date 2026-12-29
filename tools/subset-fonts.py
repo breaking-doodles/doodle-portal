@@ -20,7 +20,7 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parent.parent
 
 # 掃這些檔案裡出現的字
-TEXT_FILES = ["index.html", "links.js", *[p.name for p in ROOT.glob("portal*.js")]]
+TEXT_FILES = ["index.html", "404.html", "links.js", *[p.name for p in ROOT.glob("portal*.js")], *[p.name for p in ROOT.glob("gate*.js")]]
 
 # 一定要有的字：英數、常用標點，和之後新增網址時常會用到的字
 BASE_CHARS = (

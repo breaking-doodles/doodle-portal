@@ -91,8 +91,8 @@ body {
     var(--mist, #f6f8f7) 100%
   );
   border-bottom: 1.5px solid color-mix(in srgb, var(--teal, #40c2c2) 28%, transparent);
-  overflow-x: clip;
-  overflow-y: visible;
+  /* 主視覺在橫幅邊界切齊，避免跑步小人和星芒蓋到下方的網站標題 */
+  overflow: clip;
 }
 
 /* CSS 備援背景圖層（當內嵌 SVG 載入成功後隱藏，避免重複疊圖） */
