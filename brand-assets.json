@@ -42,18 +42,6 @@
     "localSha256": "92106febd85c0fe9ef129249f8caee578a3af5a951d36df7bf57994d25f0c8d2"
   },
   {
-    "local": "assets/board/arrow-left.svg",
-    "brand": "assets/shapes/arrow-left.svg",
-    "sha256": "20254d9cb71492de365e0e77f7e1dff754e767ad52cd955239ed93f097aab576",
-    "localSha256": "497cf5bc3062215f978110394cd9cff4e7e9887d9a4e118b29c0b424639c5c0f"
-  },
-  {
-    "local": "assets/board/cross.svg",
-    "brand": "assets/shapes/cross.svg",
-    "sha256": "5314e1c025cfb35382899a03935518433f0abc7ae9a975ba61c0117cc0ea644d",
-    "localSha256": "5b5a21a7575e62ba6600269b7ed0aee9be5075628ef0ec0dd7ddce3b1b01f70f"
-  },
-  {
     "local": "styles/gate.css",
     "brand": "templates/login/login.css",
     "sha256": "30e92533ffe16b37e2181f23115dd7538f25c8b263ee18267326985d60919642",
@@ -75,5 +63,25 @@
     "local": "assets/share.png",
     "brand": "assets/share/share-portal.png",
     "sha256": "c43c67084e2359377c881c0f1dd6ff6b1bac992f02394a18ed8c0d5297ffbd75"
+  },
+  {
+    "local": "assets/marker-pin.svg",
+    "brand": "assets/shapes/marker-pin.svg",
+    "sha256": "39b6bdb3cb9073605440661276d9de8ff4a157ec87ff43bd06f55da7e45b6ad9"
+  },
+  {
+    "local": "assets/lockup-en.svg",
+    "brand": "assets/logo/lockup-en.svg",
+    "sha256": "d566639021e14c96a511c25bc33531f0bd6df4b6eaca7a8a28bc169c49ed0cae"
+  },
+  {
+    "local": "assets/traffic-sign.webp",
+    "brand": "assets/raster/traffic-sign.webp",
+    "sha256": "56a90e81f1bb90f4fe55c5e15991bdc4ea8f340ab8087215636e608ebba7e485"
+  },
+  {
+    "local": "assets/starburst-rough.webp",
+    "brand": "assets/raster/starburst-rough.webp",
+    "sha256": "332b8d50db7de8fb3087f4a0677eecfde48278b990e25a67127a994e3b278547"
   }
 ]

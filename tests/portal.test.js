@@ -159,11 +159,16 @@ test("styles/fonts.css 與 styles/portal.css：字檔存在、無外部資源且
     "styles/portal.css 不得使用裸的 grid-template-columns: 1fr;"
   );
 
-  // 規格 v2：多欄路牌網格
+  // 規格 v4：對話框連結桌機兩欄
   assert.ok(
-    portalCss.includes("repeat(auto-fill, minmax(min(100%, 380px), 1fr))"),
-    "styles/portal.css 應使用規格 v2 的多欄路牌網格定義"
+    portalCss.includes("repeat(2, minmax(0, 1fr))"),
+    "styles/portal.css 應使用規格 v4 的兩欄對話框定義"
   );
+
+  // 樣式引用的素材都要存在
+  for (const [, rel] of portalCss.matchAll(/url\("([^"]+)"\)/g)) {
+    assert.ok(existsSync(resolve(rootDir, "styles", rel)), `styles/portal.css 引用的素材不存在：${rel}`);
+  }
 
   const fontUrls = [...fontsCss.matchAll(/url\(([^)]+)\)/g)].map((m) =>
     m[1].replace(/^['"]|['"]$/g, "")

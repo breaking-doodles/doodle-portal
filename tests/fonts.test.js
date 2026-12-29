@@ -20,3 +20,14 @@ test("頁面上的中文字都在字檔裡（沒過就跑 python tools/subset-fo
   }
   assert.deepEqual([...missing], [], `字檔缺這些字：${[...missing].join("")}`);
 });
+
+test("密碼框的遮罩圓點（U+2022）在內文字檔裡，登入頁才會和另外兩站一樣", () => {
+  const faces = read("styles/fonts.css").split("@font-face").slice(1);
+  const hasDot = faces.some(
+    (face) =>
+      face.includes("GenSekiGothic TW") &&
+      /font-weight:\s*400/.test(face) &&
+      /unicode-range:[^;]*U\+2022\b/i.test(face)
+  );
+  assert.ok(hasDot, "內文字檔缺少 •，密碼圓點會改用系統字體；請跑 python tools/subset-fonts.py");
+});
