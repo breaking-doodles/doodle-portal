@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>亂入中 Breaking Doodles — 工作人員快捷入口</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <div class="page-shell">
+    <!-- 頂部品牌列：左側粉紅「亂入中」字標，右側總連線狀態 -->
+    <header class="site-header">
+      <div class="brand-lockup">
+        <span class="pin-dot" aria-hidden="true"></span>
+        <img
+          class="brand-wordmark"
+          src="assets/wordmark.svg"
+          alt="亂入中 Breaking Doodles"
+          onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
+        >
+        <span class="brand-wordmark-fallback" hidden>亂入中</span>
+        <h1 class="site-subtitle">工作人員快捷入口</h1>
+      </div>
+
+      <div class="header-status" id="overall-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">連線檢查中…</span>
+      </div>
+    </header>
+
+    <!-- 主內容區：左側指標牌連結清單，右側大 Logo 主視覺 -->
+    <main id="main-content" class="portal-main">
+      <section class="signpost" aria-label="展覽常用網址">
+        <div class="signpost-rail" aria-hidden="true">
+          <span class="rail-line"></span>
+          <span class="rail-arrow"></span>
+        </div>
+
+        <div class="signpost-content" id="sites-container">
+          <!-- 由 portal.js 依 links.js 動態產生 -->
+          <noscript>
+            <p class="noscript-notice">此入口網站需要啟用 JavaScript 才能顯示快捷按鈕與 QR Code。</p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- 右側（手機版移至頂端）大 Logo 主視覺，載入 assets/hero.svg 並對 .arrow 做飛入動畫 -->
+      <aside class="hero-panel" aria-hidden="true">
+        <div class="hero-stage" id="hero-stage">
+          <img
+            class="hero-fallback"
+            src="assets/hero.svg"
+            alt=""
+            onerror="this.hidden=true;"
+          >
+        </div>
+      </aside>
+    </main>
+
+    <!-- 底部青色漸層與晶格網點裝飾 -->
+    <footer class="portal-footer">
+      <div class="footer-halftone" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img
+            class="footer-logo"
+            src="assets/logo-mark.svg"
+            alt=""
+            aria-hidden="true"
+            onerror="this.hidden=true;"
+          >
+          <span>展覽「亂入中 Breaking Doodles」工作人員專用</span>
+        </div>
+        <div class="footer-arrow" aria-hidden="true"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 手機投稿 QR Code 彈窗 -->
+  <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-dialog-title">
+    <div class="qr-dialog-card">
+      <div class="qr-dialog-header">
+        <div>
+          <p class="qr-dialog-site" id="qr-dialog-site"></p>
+          <h2 class="qr-dialog-title" id="qr-dialog-title">掃描開啟</h2>
+        </div>
+        <button type="button" class="icon-btn qr-close-btn" id="qr-close-btn" aria-label="關閉 QR Code 視窗">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="qr-canvas-wrap">
+        <canvas id="qr-canvas" width="240" height="240"></canvas>
+      </div>
+
+      <p class="qr-url-text" id="qr-url-text"></p>
+
+      <div class="qr-dialog-actions">
+        <button type="button" class="bubble-action-btn" id="qr-copy-btn">複製網址</button>
+        <a class="bubble-action-btn primary" id="qr-open-link" href="#" target="_blank" rel="noopener noreferrer">開新分頁</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 螢幕閱讀器通知區（複製成功等回饋） -->
+  <div class="sr-only" id="sr-announcer" role="status" aria-live="polite"></div>
+
+  <script type="module" src="portal.js"></script>
+</body>
+</html>
