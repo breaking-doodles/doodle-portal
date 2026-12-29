@@ -56,18 +56,18 @@
   {
     "local": "styles/gate.css",
     "brand": "templates/login/login.css",
-    "sha256": "969f01de34f4425345bc914be174a543fb4d59fab827a09d25d0b9a675012935",
-    "localSha256": "abc3193f16d2dac6c9f10c65a9c3982590b742420bc32c5b1ae05d0ffd9668d0"
+    "sha256": "14847288b9ba07acfd4efdeae712f9c97676893eff247758faee5768b8bbe2d9",
+    "localSha256": "f09078c6328c0ba45abd1c32fe47e811c93e4c34f3b60482f93c5f797f735adc"
   },
   {
     "local": "index.html",
     "brand": "templates/login/index.html",
-    "sha256": "811a68fc4da81d6ff8538c9ef5bf4605072d57772cd4650f7f7b74ce904cba1c"
+    "sha256": "4ebf81be7536df7751ca066d4b37d04c39984e875f8e3d15096a0585449038f1"
   },
   {
     "local": "404.html",
     "brand": "templates/404/index.html",
-    "sha256": "f0f5d08cfac20523e9d02e54c64761a6299a51550498ef3ebbcb95edf1f253a5",
+    "sha256": "e8bd4adaf2bdf2d7255db6f97768eb1d11dde218c9576a213ed92a0181f2b984",
     "localSha256": "9bdc4a2cced4fc585ca0513b01b78099e4c380949bce7fe17b707aa968308113"
   }
 ]

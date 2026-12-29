@@ -83,6 +83,7 @@ html:not(.gate-locked) #gate { display: none; }
 }
 #gate .shell {
   width: min(960px, 100%);
+  min-height: 530px; /* 三站登入卡片高度一致，對應 doodle-brand tokens 的 --login-card-height */
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.95fr);
   background: var(--surface);
