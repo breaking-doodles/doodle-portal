@@ -17,7 +17,7 @@ npm start
 
 ### 預覽搜尋與常用列
 
-目前連結數未滿 `features.searchFrom`（預設 12）時，搜尋列與常用列會自動隱藏以保持畫面清爽。若想提前預覽或測試搜尋區，可在網址加上 `?search=1`：
+連結數滿 `features.searchFrom`（預設 12）時，會顯示搜尋列與常用列。目前有 13 個連結，所以會顯示。未滿時想測試，可在網址加上 `?search=1`：
 
 ```text
 http://localhost:4173/?search=1
