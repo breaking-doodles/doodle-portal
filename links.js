@@ -105,6 +105,14 @@ export const sites = [
         order: 1,
         tags: ["網點", "晶格", "照片", "美術"],
       },
+      {
+        id: "share-image-tool",
+        name: "分享圖工具",
+        url: "https://breaking-doodles.github.io/share-image-tool/",
+        order: 2,
+        tags: ["分享", "預覽圖", "LINE", "美術"],
+        locked: true,
+      },
     ],
   },
 ];

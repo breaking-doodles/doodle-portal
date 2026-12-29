@@ -15,6 +15,7 @@
 - Logo、吉祥物（Bezier、Clipdrop）、箭頭等素材，以及登入頁、404 頁範本，都在同一層的 `../doodle-brand/`（GitHub `breaking-doodles/doodle-brand`，私人）。要用素材先去那裡拿，不要自己重畫。
 - 修改這個專案的登入頁（`index.html` 的 `#gate`、`styles/gate.css`）或 `404.html` 後，記得把改動同步回 `doodle-brand` 的範本。
 - 三個網站的登入卡片大小要一致（960px 寬、左插圖右表單），內容可以不同。
+- 每個給人開的頁面都要有連結分享用的 meta 標籤和 1200 × 630 預覽圖，寫法照 `../doodle-brand/美術規範.md` 第 09 節；新增頁面或換網域時要一起處理。
 - **上線（推送 `main`）前先跑 `npm run brand:check`**：比對 `brand-assets.json` 登記的素材和 `../doodle-brand/`（先 `git pull` 到最新）。
   - 「素材有更新」→ `npm run brand:sync` 複製新版；網站版本是刻意不同就 `npm run brand:accept`。
   - 「網站改過、還沒同步回 doodle-brand」→ 先把改動同步回 doodle-brand 的範本或素材，再 `brand:sync`；刻意不同就 `brand:accept`。

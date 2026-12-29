@@ -70,5 +70,10 @@
     "brand": "templates/404/index.html",
     "sha256": "e8bd4adaf2bdf2d7255db6f97768eb1d11dde218c9576a213ed92a0181f2b984",
     "localSha256": "9bdc4a2cced4fc585ca0513b01b78099e4c380949bce7fe17b707aa968308113"
+  },
+  {
+    "local": "assets/share.png",
+    "brand": "assets/share/share-portal.png",
+    "sha256": "c43c67084e2359377c881c0f1dd6ff6b1bac992f02394a18ed8c0d5297ffbd75"
   }
 ]

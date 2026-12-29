@@ -33,7 +33,7 @@ http://localhost:4173/?search=1
 - `portal-core.js`：純函式核心模組（排序、`searchFrom` 門檻判斷、環境標示、搜尋比對、常用釘選計算），供 `portal.js` 與單元測試共用。
 - `portal.js`：畫面渲染、剪貼簿複製、QR Code 彈窗、連線狀態輪詢、橫幅內嵌 SVG 動畫與搜尋快捷鍵。
 - `qrcode.js`：離線 QR Code 產生器。
-- `tests/`：自動化測試（`portal.test.js`、`portal-core.test.js`、`scaffold.test.js`）。
+- `tests/`：自動化測試（`portal.test.js`、`portal-core.test.js`、`gate.test.js`、`fonts.test.js`、`share-meta.test.js`、`scaffold.test.js`）。
 
 ## 怎麼修改網址
 
@@ -73,6 +73,7 @@ npm test
 
 - 可以有好幾組密碼，任一組都能進。換密碼：`node tools/set-password.mjs 密碼1 密碼2 …`（每次都是整組換掉，沒列出的就失效），提交並推送 `main` 後生效。
 - `gate-config.js` 只有加鹽雜湊值，沒有明碼。
+- [分享圖工具](https://breaking-doodles.github.io/share-image-tool/)也讀這份密碼設定，換密碼時兩邊會一起換；`gate-config.js` 的檔名、位置和格式不要改，否則那邊會打不開。
 - 限制：這是靜態網站，密碼只能擋住打開網頁的路人；倉庫是公開的，網址還是看得到。真正的保護是各後台自己的密碼。
 
 ## 部署
@@ -80,5 +81,6 @@ npm test
 推送 `main` 後，GitHub Actions 會先跑 `npm test`，通過才部署到 GitHub Pages（`.github/workflows/pages.yml`）。
 
 - `404.html`：找不到頁面時顯示，用 `<base href="/doodle-portal/">` 固定資源路徑，換網域要一起改。
+- 分享連結預覽（LINE／Facebook／Discord）：標題、說明和網址寫在 `index.html` 的 `<head>` 裡，預覽圖 `assets/share.png`（1200×630 PNG）從 `doodle-brand/assets/share/` 複製。換網域時記得把 `og:url`、`og:image` 和 `404.html` 的 `<base>` 一起改。
 - `robots.txt` 和 `noindex`：不讓搜尋引擎收錄。
 - 改了頁面上的中文字後，跑 `python tools/subset-fonts.py` 更新字檔（`npm test` 會提醒）。
