@@ -63,8 +63,9 @@ function showGate() {
     }
     submit.disabled = true;
     submit.textContent = "確認中…";
-    if (await checkPassword(input.value, config)) {
-      remember(config);
+    const matched = await checkPassword(input.value, config);
+    if (matched) {
+      remember(config, matched);
       unlock();
       return;
     }
