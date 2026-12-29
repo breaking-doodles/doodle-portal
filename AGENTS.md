@@ -9,3 +9,9 @@
 - 設計輔助 skill：`../參考資料/skills/ui-ux-pro-max/SKILL.md`。
 - 網址只改 `links.js` 一個地方。**不要把任何密碼、金鑰放進這個倉庫**（不要讀 `../sources-keys.json`）。
 - 分工：Claude 規劃、審查與合併；agy 寫頁面程式；codex 負責美術素材。各自只改 `docs/SPEC.md` 裡分配給自己的檔案。
+
+## 共用素材與範本（doodle-brand）
+
+- Logo、吉祥物（Bezier、Clipdrop）、箭頭等素材，以及登入頁、404 頁範本，都在同一層的 `../doodle-brand/`（GitHub `breaking-doodles/doodle-brand`，私人）。要用素材先去那裡拿，不要自己重畫。
+- 修改這個專案的登入頁（`index.html` 的 `#gate`、`styles/gate.css`）或 `404.html` 後，記得把改動同步回 `doodle-brand` 的範本。
+- 三個網站的登入卡片大小要一致（960px 寬、左插圖右表單），內容可以不同。
