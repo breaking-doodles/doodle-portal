@@ -30,12 +30,6 @@
     "localSha256": "472d60fc5c14274df6ef153e0b4fa5a523e9e11532242f855f53a05d1a6efcc2"
   },
   {
-    "local": "assets/bubble.svg",
-    "brand": "assets/shapes/bubble.svg",
-    "sha256": "b87888f591b966e5d592f0a6dba4109a4b49f2b3f1a27ce10876cad7bb822485",
-    "localSha256": "664a25bb11eba4360e4ec17c3fe93cf4cc110b68fea497ff5ed86452c4348ee4"
-  },
-  {
     "local": "assets/halftone.svg",
     "brand": "assets/shapes/halftone.svg",
     "sha256": "b81ea1a0aa4f47bde2aa721a15558bf7320dced4fc3be3daa6c69c73f2ac77a9",
@@ -65,23 +59,13 @@
     "sha256": "c43c67084e2359377c881c0f1dd6ff6b1bac992f02394a18ed8c0d5297ffbd75"
   },
   {
-    "local": "assets/marker-pin.svg",
-    "brand": "assets/shapes/marker-pin.svg",
-    "sha256": "39b6bdb3cb9073605440661276d9de8ff4a157ec87ff43bd06f55da7e45b6ad9"
-  },
-  {
-    "local": "assets/lockup-en.svg",
-    "brand": "assets/logo/lockup-en.svg",
-    "sha256": "d566639021e14c96a511c25bc33531f0bd6df4b6eaca7a8a28bc169c49ed0cae"
+    "local": "assets/starburst-rough.webp",
+    "brand": "assets/raster/starburst-rough.webp",
+    "sha256": "332b8d50db7de8fb3087f4a0677eecfde48278b990e25a67127a994e3b278547"
   },
   {
     "local": "assets/traffic-sign.webp",
     "brand": "assets/raster/traffic-sign.webp",
     "sha256": "56a90e81f1bb90f4fe55c5e15991bdc4ea8f340ab8087215636e608ebba7e485"
-  },
-  {
-    "local": "assets/starburst-rough.webp",
-    "brand": "assets/raster/starburst-rough.webp",
-    "sha256": "332b8d50db7de8fb3087f4a0677eecfde48278b990e25a67127a994e3b278547"
   }
 ]

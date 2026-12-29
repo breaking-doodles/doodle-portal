@@ -332,6 +332,7 @@ function createBubbleCard(site, link, options = {}) {
   if (discoveryEnabled) {
     const pinBtn = document.createElement("button");
     pinBtn.type = "button";
+    pinBtn.dataset.pinKey = pinKey;
     pinBtn.className = "action-btn pin-btn";
     pinBtn.setAttribute("aria-pressed", String(isPinned));
     pinBtn.setAttribute(
@@ -401,7 +402,10 @@ function handleTogglePin(pinKey, label) {
   pinnedKeys = togglePinKey(pinnedKeys, pinKey);
   saveStoredPins(pinnedKeys);
   announce(wasPinned ? `已將「${label}」移出常用` : `已將「${label}」加入常用`);
+  const region = searchResultsEl.hidden ? sitesContainer : searchResultsEl;
   renderAll();
+  // 清單重繪後，鍵盤使用者可以從同一顆星號繼續操作。
+  region.querySelector(`[data-pin-key="${CSS.escape(pinKey)}"]`)?.focus();
 }
 
 /**
