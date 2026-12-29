@@ -1,6 +1,6 @@
 # 亂入中 Breaking Doodles — 工作人員入口網站
 
-展覽工作人員專用的單頁快捷入口，將「塗鴉牆」與「統計儀表板」常用網址收在同一個畫面，支援一鍵開新分頁、複製網址、顯示手機投稿 QR Code，以及即時顯示網站連線狀態。
+展覽工作人員專用的單頁快捷入口，以多欄路牌方式收齊「塗鴉牆」與「統計儀表板」常用網址，支援一鍵開新分頁、複製網址、顯示手機投稿 QR Code、即時連線小燈，以及連結數變多時自動啟用的搜尋與常用釘選列。
 
 ## 怎麼開啟
 
@@ -13,16 +13,47 @@
 npm start
 ```
 
-> 建議透過本機伺服器開啟（而非直接雙擊 `index.html`），讓瀏覽器正常載入 ES Module（`portal.js`、`links.js`、`qrcode.js`）與主視覺 SVG 動畫。
+> 建議透過本機伺服器開啟（而非直接雙擊 `index.html`），讓瀏覽器正常載入 ES Module（`portal.js`、`portal-core.js`、`links.js`、`qrcode.js`）與橫幅 SVG 動畫。
+
+### 預覽搜尋與常用列
+
+目前連結數未滿 `features.searchFrom`（預設 12）時，搜尋列與常用列會自動隱藏以保持畫面清爽。若想提前預覽或測試搜尋區，可在網址加上 `?search=1`：
+
+```text
+http://localhost:4173/?search=1
+```
+
+快捷鍵：`/` 聚焦搜尋、`Enter` 開啟第一筆結果、`Esc` 清空搜尋。
+
+## 檔案說明
+
+- `index.html`：頁面骨架（頂部橫幅、搜尋／常用區、多欄路牌網格、底部裝飾與 QR 彈窗）。
+- `styles/portal.css`：版面與元件樣式，顏色引用 `styles/tokens.css`。
+- `links.js`：唯一的網址與功能門檻設定檔（`features` 與 `sites`）。
+- `portal-core.js`：純函式核心模組（排序、`searchFrom` 門檻判斷、環境標示、搜尋比對、常用釘選計算），供 `portal.js` 與單元測試共用。
+- `portal.js`：畫面渲染、剪貼簿複製、QR Code 彈窗、連線狀態輪詢、橫幅內嵌 SVG 動畫與搜尋快捷鍵。
+- `qrcode.js`：離線 QR Code 產生器。
+- `tests/`：自動化測試（`portal.test.js`、`portal-core.test.js`、`scaffold.test.js`）。
 
 ## 怎麼修改網址
 
-所有網址集中在 `links.js` 的 `sites` 陣列管理：
+所有網址與開關集中在 `links.js` 管理：
 
-- 修改現有連結：編輯對應網站的 `base` 或 `links` 裡的 `name`、`path`。
-- 啟用統計儀表板正式站：在 `id: "stats"` 的 `baseProduction` 填入正式站 `https://...` 網址，頁面標題旁就會自動出現「測試站／正式站」切換按鈕。
-- 顯示 QR Code：在該連結物件加上 `qr: true`。
-- 顯示密碼鎖圖示：在該連結物件加上 `locked: true`。
+- `features.searchFrom`：總連結數達到此門檻（預設 `12`）才顯示搜尋與常用列。
+- 網站欄位：
+  - `id`、`name`、`base`：必填基本資訊（若旗下連結皆使用 `url`，`base` 可留空）。
+  - `note`、`category`、`order`：選填備註、分類與排序順序。
+  - `baseProduction`：填入正式站 `https://...` 網址後，標題旁會自動出現「測試／正式」切換按鈕。
+  - `defaultEnv`：預設環境（`"test"` 或 `"production"`）。
+  - `badge`：尚未填正式站時的標記文字（例如 `"測試站"`）。
+- 連結欄位：
+  - `id`、`name`：連結識別碼與顯示文字。
+  - `path` 或 `url`（二選一）：`path` 會與網站 `base` 組合；`url` 可直接填完整外部 `https://...` 網址。
+  - `order`：排序順序（數字小在前）。
+  - `tags`：搜尋用關鍵字陣列（例如 `["投影", "大屏"]`）。
+  - `defaultPinned: true`：預設顯示在「常用」列（使用者點星號變更後會改存於本機 `localStorage`）。
+  - `qr: true`：顯示 QR Code 按鈕。
+  - `locked: true`：顯示需要密碼鎖圖示。
 
 ## 執行測試
 
@@ -31,6 +62,7 @@ npm test
 ```
 
 測試會檢查：
-- `links.js` 的每個 `id` 不重複、所有網址皆為 `https://` 且格式正確。
+- `links.js` 的 `features`、所有擴充欄位格式、`id` 不重複與網址皆為 `https://`。
+- `portal-core.js` 的 `searchFrom` 門檻邏輯、環境標示、常用釘選與搜尋比對。
 - `index.html`、`styles/fonts.css` 引用的程式與字檔存在。
-- 頁面與樣式沒有引用外部 `http(s)` 資源。
+- 頁面、樣式與程式沒有引用外部 `http(s)` 資源，且 CSS 沒有會導致手機切邊的裸 `1fr` 單欄設定。
