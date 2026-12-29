@@ -207,6 +207,23 @@ export function togglePinKey(currentKeys, targetKey) {
   return [...currentKeys, targetKey];
 }
 
+/** Logo 圖檔 assets/logo-mark.svg 的寬高比（viewBox 0 0 284 273） */
+const LOGO_RATIO = 284 / 273;
+
+/**
+ * QR Code 中間 Logo 白底板的大小，規則和桌牌產生器一致：
+ * 底板寬度不超過 QR 本體的 22%，Logo 四邊各留自身高度的 1/4。
+ * @param {number} count - QR 每邊格數（不含留白）
+ * @param {number} unit - 每格像素
+ * @returns {{ width: number, height: number, padding: number }}
+ */
+export function qrLogoLayout(count, unit) {
+  const width = Math.floor(count * unit * 0.22);
+  const logoHeight = width / (LOGO_RATIO + 0.5);
+  const padding = logoHeight / 4;
+  return { width, height: logoHeight + 2 * padding, padding };
+}
+
 /**
  * 依關鍵字篩選連結：比對連結名稱、網站名稱（含環境標示）、分類、備註與 tags
  * 支援以空白分隔多個關鍵字（全部命中才算符合）

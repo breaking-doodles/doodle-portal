@@ -12,12 +12,14 @@ import {
   resolvePinnedKeys,
   togglePinKey,
   filterLinks,
+  qrLogoLayout,
 } from "./portal-core.js";
 import QRCode from "./qrcode.js";
 
 const CHECK_INTERVAL_MS = 60_000;
 const CHECK_TIMEOUT_MS = 5_000;
 const PIN_STORAGE_KEY = "doodle-portal:pinned:v1";
+const QR_LOGO_STORAGE_KEY = "doodle-portal:qr-logo:v1";
 
 const orderedSites = sortByOrder(sites);
 
@@ -35,6 +37,7 @@ const qrDialog = document.getElementById("qr-dialog");
 const qrDialogSite = document.getElementById("qr-dialog-site");
 const qrDialogTitle = document.getElementById("qr-dialog-title");
 const qrCanvas = document.getElementById("qr-canvas");
+const qrLogoToggle = document.getElementById("qr-logo");
 const qrUrlText = document.getElementById("qr-url-text");
 const qrCopyBtn = document.getElementById("qr-copy-btn");
 const qrOpenLink = document.getElementById("qr-open-link");
@@ -227,19 +230,30 @@ function createIcon(kind) {
   return svg;
 }
 
-/**
- * 在彈窗中繪製 QR Code
- * @param {string} siteName
- * @param {string} linkName
- * @param {string} url
- */
-function openQrModal(siteName, linkName, url) {
-  const qr = new QRCode(0, 0);
-  qr.addData(url);
+/** 讀取哪些 QR Code 要放 Logo（鍵值格式為 siteId/linkId，每個連結分開記） */
+function loadQrLogoKeys() {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(QR_LOGO_STORAGE_KEY) || "[]");
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+}
+
+const qrLogoKeys = loadQrLogoKeys();
+const qrLogoImage = new Image();
+let currentQr = null;
+
+/** 依目前的連結和開關重畫 QR Code；放 Logo 時改用最高容錯 H，中間被蓋住也掃得到 */
+function drawQr() {
+  if (!currentQr) return;
+  const showLogo = qrLogoKeys.has(currentQr.key);
+  const qr = new QRCode(-1, showLogo ? 2 : 0);
+  qr.addData(currentQr.url);
   qr.make();
 
   const count = qr.getModuleCount();
-  const unit = 8;
+  const unit = 16;
   const margin = 4;
   const size = (count + margin * 2) * unit;
 
@@ -249,7 +263,7 @@ function openQrModal(siteName, linkName, url) {
   const ctx = qrCanvas.getContext("2d");
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = "#414141";
+  ctx.fillStyle = "#1f1f1f";
 
   for (let row = 0; row < count; row++) {
     for (let col = 0; col < count; col++) {
@@ -258,6 +272,34 @@ function openQrModal(siteName, linkName, url) {
       }
     }
   }
+
+  if (showLogo && qrLogoImage.complete && qrLogoImage.naturalWidth > 0) {
+    const { width, height, padding } = qrLogoLayout(count, unit);
+    const left = (size - width) / 2;
+    const top = (size - height) / 2;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.roundRect(left, top, width, height, padding);
+    ctx.fill();
+    ctx.drawImage(qrLogoImage, left + padding, top + padding, width - 2 * padding, height - 2 * padding);
+  }
+}
+
+// Logo 比彈窗晚載入時補畫一次
+qrLogoImage.addEventListener("load", drawQr);
+qrLogoImage.src = "assets/logo-mark.svg";
+
+/**
+ * 開啟 QR Code 彈窗
+ * @param {string} siteName
+ * @param {string} linkName
+ * @param {string} url
+ * @param {string} key - siteId/linkId，用來記住這個 QR Code 要不要放 Logo
+ */
+function openQrModal(siteName, linkName, url, key) {
+  currentQr = { url, key };
+  qrLogoToggle.checked = qrLogoKeys.has(key);
+  drawQr();
 
   qrDialogSite.textContent = siteName;
   qrDialogTitle.textContent = linkName;
@@ -382,7 +424,7 @@ function createBubbleCard(site, link, options = {}) {
     qrBtn.addEventListener("click", () => {
       const env = siteEnvState.get(site.id) ?? getInitialSiteEnv(site);
       const currentUrl = resolveLinkUrl(site, link, env);
-      openQrModal(formatSiteDisplayName(site, env), link.name, currentUrl);
+      openQrModal(formatSiteDisplayName(site, env), link.name, currentUrl, pinKey);
     });
 
     actions.append(qrBtn);
@@ -776,6 +818,17 @@ function initSearchControls() {
 
 // 綁定 QR Code 彈窗事件
 qrCloseBtn?.addEventListener("click", () => qrDialog.close());
+qrLogoToggle?.addEventListener("change", () => {
+  if (!currentQr) return;
+  if (qrLogoToggle.checked) qrLogoKeys.add(currentQr.key);
+  else qrLogoKeys.delete(currentQr.key);
+  try {
+    window.localStorage.setItem(QR_LOGO_STORAGE_KEY, JSON.stringify([...qrLogoKeys]));
+  } catch {
+    // 無痕或儲存受限時只在這次有效
+  }
+  drawQr();
+});
 qrDialog?.addEventListener("click", (event) => {
   if (event.target === qrDialog) {
     qrDialog.close();

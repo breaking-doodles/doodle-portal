@@ -199,3 +199,12 @@ test("filterLinks：比對連結名稱、網站名稱與 tags", () => {
   // 空字串回傳空陣列
   assert.deepEqual(filterLinks(entries, "   "), []);
 });
+
+test("qrLogoLayout：底板不超過 QR 本體 22%，Logo 維持原比例", async () => {
+  const { qrLogoLayout } = await import("../portal-core.js");
+  for (const count of [25, 29, 41]) {
+    const { width, height, padding } = qrLogoLayout(count, 16);
+    assert.ok(width <= count * 16 * 0.22);
+    assert.ok(Math.abs((width - 2 * padding) / (height - 2 * padding) - 284 / 273) < 1e-9);
+  }
+});
