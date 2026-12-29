@@ -21,10 +21,9 @@ const PIN_STORAGE_KEY = "doodle-portal:pinned:v1";
 
 const orderedSites = sortByOrder(sites);
 
-const portalBanner = document.getElementById("portal-banner");
-const bannerArt = document.getElementById("banner-art");
 const overallStatusEl = document.getElementById("overall-status");
 const discoveryBar = document.getElementById("discovery-bar");
+const searchField = document.getElementById("search-field");
 const searchInput = document.getElementById("search-input");
 const searchClearBtn = document.getElementById("search-clear-btn");
 const pinnedListEl = document.getElementById("pinned-list");
@@ -229,25 +228,6 @@ function createIcon(kind) {
 }
 
 /**
- * 建立路牌左側粉紅直線與底部箭頭裝飾
- * @returns {HTMLDivElement}
- */
-function createSignpostRail() {
-  const rail = document.createElement("div");
-  rail.className = "signpost-rail";
-  rail.setAttribute("aria-hidden", "true");
-
-  const line = document.createElement("span");
-  line.className = "rail-line";
-
-  const arrow = document.createElement("span");
-  arrow.className = "rail-arrow";
-
-  rail.append(line, arrow);
-  return rail;
-}
-
-/**
  * 在彈窗中繪製 QR Code
  * @param {string} siteName
  * @param {string} linkName
@@ -294,11 +274,11 @@ function openQrModal(siteName, linkName, url) {
 }
 
 /**
- * 建立單一對話框連結卡片（路牌清單與搜尋結果共用）
+ * 建立單一對話框連結卡片（網站群組與搜尋結果共用）
  * @param {object} site
  * @param {object} link
  * @param {object} [options]
- * @param {boolean} [options.showSitePrefix] - 是否顯示「網站名稱・連結名稱」
+ * @param {boolean} [options.showSitePrefix] - 是否在連結名稱上方顯示網站名稱
  * @param {boolean} [options.isTopMatch] - 是否標記為搜尋第一筆（Enter 開啟對象）
  * @returns {HTMLDivElement}
  */
@@ -330,7 +310,7 @@ function createBubbleCard(site, link, options = {}) {
     const sitePrefix = document.createElement("span");
     sitePrefix.className = "bubble-link-site";
     sitePrefix.textContent = siteDisplayName;
-    labelSpan.append(sitePrefix, `・${link.name}`);
+    labelSpan.append(sitePrefix, link.name);
   } else {
     labelSpan.textContent = link.name;
   }
@@ -431,6 +411,7 @@ function renderPinnedBar() {
   if (!discoveryBar || !pinnedListEl) return;
 
   discoveryBar.hidden = !discoveryEnabled;
+  if (searchField) searchField.hidden = !discoveryEnabled;
   if (!discoveryEnabled) return;
 
   pinnedListEl.innerHTML = "";
@@ -493,42 +474,38 @@ function renderSearchResults() {
     searchResultsEl.hidden = true;
     searchResultsEl.innerHTML = "";
     sitesContainer.hidden = false;
+    if (discoveryBar) discoveryBar.hidden = !discoveryEnabled;
     return;
   }
 
   const allEntries = flattenLinks(orderedSites, siteEnvState);
   lastSearchMatches = filterLinks(allEntries, trimmed);
 
+  // 搜尋時只留結果，常用和網站群組先收起來
   sitesContainer.hidden = true;
+  if (discoveryBar) discoveryBar.hidden = true;
   searchResultsEl.hidden = false;
   searchResultsEl.innerHTML = "";
 
-  const body = document.createElement("div");
-  body.className = "search-results-body";
-
-  const header = document.createElement("div");
-  header.className = "search-results-header";
+  const head = document.createElement("div");
+  head.className = "group-head";
 
   const title = document.createElement("h2");
-  title.className = "search-results-title";
-  title.textContent = `搜尋結果（${lastSearchMatches.length} 筆）`;
+  title.className = "group-title";
+  title.textContent = `找到 ${lastSearchMatches.length} 個`;
 
-  const rule = document.createElement("span");
-  rule.className = "site-rule";
-  rule.setAttribute("aria-hidden", "true");
+  const hint = document.createElement("p");
+  hint.className = "group-note";
+  hint.textContent = "按 Enter 開第一個，按 Esc 清空";
 
-  const hint = document.createElement("span");
-  hint.className = "search-results-hint";
-  hint.textContent = "Enter 開第一筆・Esc 清空";
-
-  header.append(title, rule, hint);
-  body.append(header);
+  head.append(title, hint);
+  searchResultsEl.append(head);
 
   if (lastSearchMatches.length === 0) {
     const empty = document.createElement("p");
     empty.className = "search-empty-notice";
-    empty.textContent = `找不到符合「${trimmed}」的連結，按 Esc 可清空搜尋。`;
-    body.append(empty);
+    empty.textContent = `沒有符合「${trimmed}」的連結。換個關鍵字，或按 Esc 看全部。`;
+    searchResultsEl.append(empty);
   } else {
     const list = document.createElement("div");
     list.className = "links-grid";
@@ -540,120 +517,94 @@ function renderSearchResults() {
         })
       );
     });
-    body.append(list);
+    searchResultsEl.append(list);
   }
+}
 
-  searchResultsEl.append(createSignpostRail(), body);
+/** 建立測試站／正式站切換（只有填了 baseProduction 才會用到） */
+function createEnvSwitch(site, currentEnv) {
+  const envSwitch = document.createElement("div");
+  envSwitch.className = "env-switch";
+  envSwitch.setAttribute("role", "group");
+  envSwitch.setAttribute("aria-label", `${site.name}環境切換`);
+
+  for (const [env, label] of [["test", "測試"], ["production", "正式"]]) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "env-btn";
+    btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(currentEnv === env));
+    btn.addEventListener("click", () => switchSiteEnv(site.id, env));
+    envSwitch.append(btn);
+  }
+  return envSwitch;
 }
 
 /**
- * 依 links.js 渲染多欄路牌網格（每個網站自成一支路牌，網站內連結一律單欄）
+ * 依 links.js 渲染網站群組：左邊是網站名稱與狀態，右邊是對話框連結
  */
 function renderSites() {
   sitesContainer.innerHTML = "";
-  for (const side of ["left", "right"]) {
-    const accent = document.createElement("span");
-    accent.className = `board-accent board-accent--${side}`;
-    accent.setAttribute("aria-hidden", "true");
-    sitesContainer.append(accent);
-  }
 
   for (const site of orderedSites) {
     const currentEnv = siteEnvState.get(site.id) ?? getInitialSiteEnv(site);
-    const hasBase = Boolean(getSiteBase(site, currentEnv));
 
-    const signpost = document.createElement("section");
-    signpost.className = "site-signpost";
-    signpost.dataset.siteId = site.id;
+    const group = document.createElement("section");
+    group.className = "link-group";
+    group.dataset.siteId = site.id;
 
-    const body = document.createElement("div");
-    body.className = "site-body";
-
-    // 標題列：名稱 + 環境標記／切換 + 虛線分隔 + 連線小燈
-    const headerRow = document.createElement("div");
-    headerRow.className = "site-header-row";
+    const head = document.createElement("div");
+    head.className = "group-head";
 
     const title = document.createElement("h2");
-    title.className = "site-title";
+    title.className = "group-title";
+    title.id = `site-${site.id}`;
     title.textContent = site.name;
-    headerRow.append(title);
+    group.setAttribute("aria-labelledby", title.id);
+    head.append(title);
 
-    // 尚未填入正式站但有 badge 時，直接顯示標記（例如「測試站」）
-    if (!site.baseProduction && site.badge) {
+    if (site.baseProduction) {
+      head.append(createEnvSwitch(site, currentEnv));
+    } else if (site.badge) {
       const badge = document.createElement("span");
       badge.className = "site-badge";
       badge.textContent = site.badge;
-      headerRow.append(badge);
+      head.append(badge);
     }
 
-    const rule = document.createElement("span");
-    rule.className = "site-rule";
-    rule.setAttribute("aria-hidden", "true");
-    headerRow.append(rule);
+    if (getSiteBase(site, currentEnv)) {
+      const status = document.createElement("span");
+      status.className = "site-status";
+      status.dataset.siteStatus = site.id;
+      status.dataset.state = siteStatusState.get(site.id) ?? "checking";
 
-    // 僅在 baseProduction 有值時顯示測試站／正式站切換
-    if (site.baseProduction) {
-      const envSwitch = document.createElement("div");
-      envSwitch.className = "env-switch";
-      envSwitch.setAttribute("role", "group");
-      envSwitch.setAttribute("aria-label", `${site.name}環境切換`);
+      const dot = document.createElement("span");
+      dot.className = "status-dot";
+      dot.setAttribute("aria-hidden", "true");
 
-      const testBtn = document.createElement("button");
-      testBtn.type = "button";
-      testBtn.className = "env-btn";
-      testBtn.textContent = "測試";
-      testBtn.setAttribute("aria-pressed", String(currentEnv === "test"));
-      testBtn.addEventListener("click", () => switchSiteEnv(site.id, "test"));
+      const label = document.createElement("span");
+      label.className = "site-status-label";
+      label.textContent = statusTextForState(status.dataset.state);
 
-      const prodBtn = document.createElement("button");
-      prodBtn.type = "button";
-      prodBtn.className = "env-btn";
-      prodBtn.textContent = "正式";
-      prodBtn.setAttribute("aria-pressed", String(currentEnv === "production"));
-      prodBtn.addEventListener("click", () => switchSiteEnv(site.id, "production"));
-
-      envSwitch.append(testBtn, prodBtn);
-      headerRow.append(envSwitch);
+      status.append(dot, label);
+      head.append(status);
     }
-
-    if (hasBase) {
-      const statusBadge = document.createElement("span");
-      statusBadge.className = "site-status";
-      statusBadge.dataset.siteStatus = site.id;
-      statusBadge.dataset.state = siteStatusState.get(site.id) ?? "checking";
-
-      const statusDot = document.createElement("span");
-      statusDot.className = "status-dot";
-      statusDot.setAttribute("aria-hidden", "true");
-
-      const statusLabel = document.createElement("span");
-      statusLabel.className = "site-status-label";
-      statusLabel.textContent = statusTextForState(statusBadge.dataset.state);
-
-      statusBadge.append(statusDot, statusLabel);
-      headerRow.append(statusBadge);
-    }
-
-    body.append(headerRow);
 
     if (site.note) {
       const note = document.createElement("p");
-      note.className = "site-note";
+      note.className = "group-note";
       note.textContent = site.note;
-      body.append(note);
+      head.append(note);
     }
 
-    // 網站內連結一律單欄排列
     const grid = document.createElement("div");
     grid.className = "links-grid";
-
     for (const link of sortByOrder(site.links ?? [])) {
       grid.append(createBubbleCard(site, link));
     }
 
-    body.append(grid);
-    signpost.append(createSignpostRail(), body);
-    sitesContainer.append(signpost);
+    group.append(head, grid);
+    sitesContainer.append(group);
   }
 }
 
@@ -703,13 +654,10 @@ function updateStatusDom() {
 
   if (values.length === 0 || values.every((v) => v === "online")) {
     overall = "online";
-    text = "連線中";
+    text = "全部連得到";
   } else if (values.some((v) => v === "offline")) {
     overall = "offline";
-    text = "部分連不上";
-  } else if (values.some((v) => v === "online")) {
-    overall = "online";
-    text = "連線檢查中…";
+    text = "有網站連不上";
   }
 
   overallStatusEl.dataset.state = overall;
@@ -764,43 +712,6 @@ function startStatusPolling() {
       checkAllSites();
     }
   }, CHECK_INTERVAL_MS);
-}
-
-/**
- * 內嵌載入橫幅背景 assets/hero-banner.svg，並對 .arrow 群組做一次飛入動畫
- * 檔案尚未合併或讀取失敗時安靜略過，保留 CSS 淡青色漸層背景
- */
-async function initBannerAnimation() {
-  if (!bannerArt || !portalBanner) return;
-
-  try {
-    const res = await fetch("assets/hero-banner.svg", { cache: "no-store" });
-    if (!res.ok) return;
-
-    const svgText = await res.text();
-    const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
-    const svg = doc.documentElement;
-    if (!svg || svg.nodeName.toLowerCase() !== "svg") return;
-
-    svg.setAttribute("aria-hidden", "true");
-    if (!svg.getAttribute("preserveAspectRatio")) {
-      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-    }
-
-    bannerArt.innerHTML = "";
-    bannerArt.append(document.importNode(svg, true));
-    portalBanner.classList.add("has-inline-banner");
-
-    const mountedSvg = bannerArt.querySelector("svg");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (mountedSvg && !reduceMotion) {
-      requestAnimationFrame(() => {
-        mountedSvg.classList.add("is-animating");
-      });
-    }
-  } catch {
-    // 橫幅 SVG 尚未合併或於 file:// 開啟時安靜略過
-  }
 }
 
 /**
@@ -886,6 +797,5 @@ document.addEventListener("visibilitychange", () => {
 // 初始化頁面
 renderAll();
 initSearchControls();
-initBannerAnimation();
 checkAllSites();
 startStatusPolling();

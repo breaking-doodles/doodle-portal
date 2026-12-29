@@ -1,6 +1,6 @@
 # 亂入中 Breaking Doodles — 工作人員入口網站
 
-展覽工作人員專用的單頁入口網站，以多欄路牌方式收齊「塗鴉牆」與「統計儀表板」常用網址，支援一鍵開新分頁、複製網址、顯示手機投稿 QR Code、即時連線小燈，以及連結數變多時自動啟用的搜尋與常用釘選列。
+展覽工作人員專用的單頁入口網站，在一條「定位線」上收齊「塗鴉牆」與「統計儀表板」常用網址，支援一鍵開新分頁、複製網址、顯示手機投稿 QR Code、即時連線小燈，以及連結數變多時自動啟用的搜尋與常用釘選列。
 
 ## 怎麼開啟
 
@@ -13,7 +13,7 @@
 npm start
 ```
 
-> 建議透過本機伺服器開啟（而非直接雙擊 `index.html`），讓瀏覽器正常載入 ES Module（`portal.js`、`portal-core.js`、`links.js`、`qrcode.js`）與橫幅 SVG 動畫。
+> 建議透過本機伺服器開啟（而非直接雙擊 `index.html`），讓瀏覽器正常載入 ES Module（`portal.js`、`portal-core.js`、`links.js`、`qrcode.js`）。
 
 ### 預覽搜尋與常用列
 
@@ -27,11 +27,11 @@ http://localhost:4173/?search=1
 
 ## 檔案說明
 
-- `index.html`：頁面骨架（頂部橫幅、搜尋／常用區、多欄路牌網格、底部裝飾與 QR 彈窗）。
+- `index.html`：頁面骨架（定位線、橫幅與搜尋、紅綠燈路牌、常用、網站群組、頁尾與 QR 彈窗）。
 - `styles/portal.css`：版面與元件樣式，顏色引用 `styles/tokens.css`。
 - `links.js`：唯一的網址與功能門檻設定檔（`features` 與 `sites`）。
 - `portal-core.js`：純函式核心模組（排序、`searchFrom` 門檻判斷、環境標示、搜尋比對、常用釘選計算），供 `portal.js` 與單元測試共用。
-- `portal.js`：畫面渲染、剪貼簿複製、QR Code 彈窗、連線狀態輪詢、橫幅內嵌 SVG 動畫與搜尋快捷鍵。
+- `portal.js`：畫面渲染、剪貼簿複製、QR Code 彈窗、連線狀態輪詢與搜尋快捷鍵。
 - `qrcode.js`：離線 QR Code 產生器。
 - `tests/`：自動化測試（`portal.test.js`、`portal-core.test.js`、`gate.test.js`、`fonts.test.js`、`share-meta.test.js`、`scaffold.test.js`）。
 
@@ -83,4 +83,5 @@ npm test
 - `404.html`：找不到頁面時顯示，用 `<base href="/doodle-portal/">` 固定資源路徑，換網域要一起改。
 - 分享連結預覽（LINE／Facebook／Discord）：標題、說明和網址寫在 `index.html` 的 `<head>` 裡，預覽圖 `assets/share.png`（1200×630 PNG）從 `doodle-brand/assets/share/` 複製。換網域時記得把 `og:url`、`og:image` 和 `404.html` 的 `<base>` 一起改。
 - `robots.txt` 和 `noindex`：不讓搜尋引擎收錄。
+- 密碼框的圓點是字元「•」，字檔瘦身時一定要留著，不然登入頁會和另外兩站不一樣（`npm test` 會檢查）。
 - 改了頁面上的中文字後，跑 `python tools/subset-fonts.py` 更新字檔（`npm test` 會提醒）。
