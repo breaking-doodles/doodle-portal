@@ -9,6 +9,7 @@
 - 設計輔助 skill：`../參考資料/skills/ui-ux-pro-max/SKILL.md`。
 - 網址只改 `links.js` 一個地方。**不要把任何密碼、金鑰放進這個倉庫**（不要讀 `../sources-keys.json`）。
 - 分工：Claude 規劃、審查與合併；agy 寫頁面程式；codex 負責美術素材。各自只改 `docs/SPEC.md` 裡分配給自己的檔案。
+- 組織團隊 `idea` 對這個倉庫有 **Maintain** 權限，可以直接推送，所以更要遵守：先開分支，再發 Pull Request，通過檢查才合併到 `main`。合併到 `main` 會直接更新線上。
 - 組織 `breaking-doodles` 的每個 GitHub 倉庫都要填 **About**：說明（格式「亂入中 Breaking Doodles — 名稱：一句說明」）、網址（有網站才填）和主題標籤（至少 `breaking-doodles`、`exhibition`）。新倉庫第一次推送時就一起設定，改名或換網址時也要更新。用 `gh repo edit` 設定。
 
 ## 共用素材與範本（doodle-brand）
