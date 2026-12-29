@@ -59,11 +59,6 @@
     "sha256": "c43c67084e2359377c881c0f1dd6ff6b1bac992f02394a18ed8c0d5297ffbd75"
   },
   {
-    "local": "assets/starburst-rough.webp",
-    "brand": "assets/raster/starburst-rough.webp",
-    "sha256": "332b8d50db7de8fb3087f4a0677eecfde48278b990e25a67127a994e3b278547"
-  },
-  {
     "local": "assets/traffic-sign.webp",
     "brand": "assets/raster/traffic-sign.webp",
     "sha256": "56a90e81f1bb90f4fe55c5e15991bdc4ea8f340ab8087215636e608ebba7e485"
