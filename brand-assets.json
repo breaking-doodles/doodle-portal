@@ -62,7 +62,8 @@
   {
     "local": "index.html",
     "brand": "templates/login/index.html",
-    "sha256": "4ebf81be7536df7751ca066d4b37d04c39984e875f8e3d15096a0585449038f1"
+    "sha256": "4ebf81be7536df7751ca066d4b37d04c39984e875f8e3d15096a0585449038f1",
+    "brandOnly": true
   },
   {
     "local": "404.html",
