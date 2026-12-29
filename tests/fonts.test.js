@@ -7,7 +7,7 @@ const read = (name) => readFileSync(new URL(name, root), "utf8");
 
 test("頁面上的中文字都在字檔裡（沒過就跑 python tools/subset-fonts.py）", () => {
   const charset = new Set(read("fonts/charset.txt").trim());
-  const files = ["index.html", "links.js", ...readdirSync(root).filter((f) => /^portal.*\.js$/.test(f))];
+  const files = ["index.html", "404.html", "links.js", ...readdirSync(root).filter((f) => /^(portal|gate).*\.js$/.test(f))];
   const missing = new Set();
   for (const f of files) {
     if (!existsSync(new URL(f, root))) continue;

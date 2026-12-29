@@ -31,7 +31,7 @@ jobs:
       - name: 只打包網站需要的檔案
         run: |
           mkdir _site
-          cp -r index.html robots.txt *.js styles assets fonts _site/
+          cp -r index.html 404.html robots.txt *.js styles assets fonts _site/
           rm -f _site/fonts/charset.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
