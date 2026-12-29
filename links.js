@@ -154,6 +154,30 @@ export const sites = [
       },
     ],
   },
+  {
+    id: "social",
+    name: "社群",
+    note: "系上的官方帳號",
+    category: "社群",
+    order: 5,
+    base: "",
+    links: [
+      {
+        id: "instagram",
+        name: "Instagram",
+        url: "https://www.instagram.com/nyustdmd/",
+        order: 1,
+        tags: ["IG", "社群", "限動"],
+      },
+      {
+        id: "facebook",
+        name: "Facebook",
+        url: "https://www.facebook.com/NYUSTDMD",
+        order: 2,
+        tags: ["FB", "社群", "粉專"],
+      },
+    ],
+  },
 ];
 
 /**
