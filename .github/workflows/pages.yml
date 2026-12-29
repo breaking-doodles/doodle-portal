@@ -26,6 +26,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: 檢查共用素材（doodle-brand）
+        env:
+          BRAND_KEY: ${{ secrets.BRAND_DEPLOY_KEY }}
+        run: |
+          # 用唯讀部署金鑰抓最新的 doodle-brand，素材有更新或網站改過沒同步回去就不部署。
+          if [ -z "$BRAND_KEY" ]; then
+            echo "::warning::沒有設定 BRAND_DEPLOY_KEY，略過素材檢查"
+            exit 0
+          fi
+          eval "$(ssh-agent -s)" > /dev/null
+          printf '%s\n' "$BRAND_KEY" | ssh-add - 2> /dev/null
+          GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new" \
+            git clone -q --depth 1 git@github.com:breaking-doodles/doodle-brand.git "$RUNNER_TEMP/doodle-brand"
+          node "$RUNNER_TEMP/doodle-brand/tools/brand-check.mjs" --brand "$RUNNER_TEMP/doodle-brand"
       - name: 測試
         run: npm test
       - name: 只打包網站需要的檔案

@@ -1,0 +1,73 @@
+[
+  {
+    "local": "assets/logo-mark.svg",
+    "brand": "assets/logo/logo-mark.svg",
+    "sha256": "0bbd79c373c81830470d45fb79c7152c5ca7a6b753dc16ca1c2c737a961f47f8",
+    "localSha256": "8774f2a8928e648848afd58581c53299c4c4d4860c3ae8d571a4a357634b5e5f"
+  },
+  {
+    "local": "assets/favicon.svg",
+    "brand": "assets/logo/favicon.svg",
+    "sha256": "4561fcf1ce8bfca636f61ffeced29e777c10fd4ba63ace9f466857df7a52fb60",
+    "localSha256": "113cf26ea547424651cee7c9ca143eae78270fe6319d597602c88cdb7eb117dd"
+  },
+  {
+    "local": "assets/wordmark.svg",
+    "brand": "assets/logo/wordmark-zh.svg",
+    "sha256": "478125d42adbb356795d4e6c5166eddef34fdc5cb8a365760888c6b62e0d5101",
+    "localSha256": "8512b5efff91f6d474fab4cf66acbbbb6c54d0626df65725539d27d2277b0e69"
+  },
+  {
+    "local": "assets/mascot-bezier.svg",
+    "brand": "assets/mascots/bezier.svg",
+    "sha256": "ce0c1bac0ec1e18c7f278adfdc76ea9d28582f52c5bd81f2ec27db5d70036d3b",
+    "localSha256": "726cca5d94eeed777f2f4c14a72ccdb47b46a9b2c48b28ab12a95d9335a40fb0"
+  },
+  {
+    "local": "assets/mascot-clipdrop.svg",
+    "brand": "assets/mascots/clipdrop.svg",
+    "sha256": "1b7d2b997391746f2a66140afd11f309fb28de5c7b1b3a6f556657e9006a3903",
+    "localSha256": "472d60fc5c14274df6ef153e0b4fa5a523e9e11532242f855f53a05d1a6efcc2"
+  },
+  {
+    "local": "assets/bubble.svg",
+    "brand": "assets/shapes/bubble.svg",
+    "sha256": "b87888f591b966e5d592f0a6dba4109a4b49f2b3f1a27ce10876cad7bb822485",
+    "localSha256": "664a25bb11eba4360e4ec17c3fe93cf4cc110b68fea497ff5ed86452c4348ee4"
+  },
+  {
+    "local": "assets/halftone.svg",
+    "brand": "assets/shapes/halftone.svg",
+    "sha256": "b81ea1a0aa4f47bde2aa721a15558bf7320dced4fc3be3daa6c69c73f2ac77a9",
+    "localSha256": "92106febd85c0fe9ef129249f8caee578a3af5a951d36df7bf57994d25f0c8d2"
+  },
+  {
+    "local": "assets/board/arrow-left.svg",
+    "brand": "assets/shapes/arrow-left.svg",
+    "sha256": "20254d9cb71492de365e0e77f7e1dff754e767ad52cd955239ed93f097aab576",
+    "localSha256": "497cf5bc3062215f978110394cd9cff4e7e9887d9a4e118b29c0b424639c5c0f"
+  },
+  {
+    "local": "assets/board/cross.svg",
+    "brand": "assets/shapes/cross.svg",
+    "sha256": "5314e1c025cfb35382899a03935518433f0abc7ae9a975ba61c0117cc0ea644d",
+    "localSha256": "5b5a21a7575e62ba6600269b7ed0aee9be5075628ef0ec0dd7ddce3b1b01f70f"
+  },
+  {
+    "local": "styles/gate.css",
+    "brand": "templates/login/login.css",
+    "sha256": "969f01de34f4425345bc914be174a543fb4d59fab827a09d25d0b9a675012935",
+    "localSha256": "abc3193f16d2dac6c9f10c65a9c3982590b742420bc32c5b1ae05d0ffd9668d0"
+  },
+  {
+    "local": "index.html",
+    "brand": "templates/login/index.html",
+    "sha256": "811a68fc4da81d6ff8538c9ef5bf4605072d57772cd4650f7f7b74ce904cba1c"
+  },
+  {
+    "local": "404.html",
+    "brand": "templates/404/index.html",
+    "sha256": "f0f5d08cfac20523e9d02e54c64761a6299a51550498ef3ebbcb95edf1f253a5",
+    "localSha256": "9bdc4a2cced4fc585ca0513b01b78099e4c380949bce7fe17b707aa968308113"
+  }
+]
