@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 181 74">
+  <title>粉紅對話框小狗 Clipdrop</title>
+  <path fill="#e35097" d="M64 1H137A27 27 0 0 1 159 43Q163 54 180 51Q164 65 146 52Q142 54 137 54H64A26.5 26.5 0 0 1 64 1Z"/>
+  <path d="M7 12L23 21M4 42L21 37M85 50V65L75 67M104 50V67L115 69" fill="none" stroke="#e35097" stroke-width="7" stroke-linecap="round"/>
+  <g fill="white">
+    <circle cx="56" cy="35" r="2.6"/>
+    <circle cx="117" cy="34" r="2.6"/>
+    <path fill="none" stroke="white" stroke-width="2.4" d="M70 38L76 43L81 38L87 43L92 38L98 43L104 38"/>
+  </g>
+</svg>

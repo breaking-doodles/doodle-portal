@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 120">
+  <title>向上漸淡的青色晶格網點</title>
+  <defs>
+    <pattern id="lattice" patternUnits="userSpaceOnUse" width="12" height="12">
+      <path fill="#40c2c2" d="M1 1h4v4H1zM8 2h2v2H8zM2 8h2v2H2zM7 7h4v4H7z"/>
+    </pattern>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity=".36"/>
+    </linearGradient>
+    <mask id="density">
+      <path fill="url(#fade)" d="M0 0h24v120H0z"/>
+    </mask>
+  </defs>
+  <path mask="url(#density)" fill="url(#lattice)" d="M0 0h24v120H0z"/>
+</svg>
