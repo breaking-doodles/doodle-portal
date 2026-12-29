@@ -90,6 +90,23 @@ export const sites = [
       },
     ],
   },
+  {
+    id: "art-tools",
+    name: "美術規範小工具",
+    note: "照美術規範做圖時用的輔助工具",
+    category: "美術設計",
+    order: 3,
+    base: "https://geometric-halftone-studio.olovegpt.chatgpt.site",
+    links: [
+      {
+        id: "halftone-studio",
+        name: "幾何網點工作室",
+        path: "/",
+        order: 1,
+        tags: ["網點", "晶格", "照片", "美術"],
+      },
+    ],
+  },
 ];
 
 /**
