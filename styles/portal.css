@@ -303,12 +303,15 @@ body {
 .portal-main {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  /* 讓背景鋪滿內容區，欄位沿用原本的頁寬與左右內距。 */
+  grid-template-columns: minmax(0, calc(var(--page-width) - 64px));
+  justify-content: center;
   align-content: start;
   gap: 24px;
   width: 100%;
-  max-width: var(--page-width);
-  margin: 0 auto;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--teal) 24%, transparent) 1px, transparent 1.4px) 50% 0 / 16px 16px,
+    linear-gradient(var(--mist), color-mix(in srgb, var(--teal) 26%, var(--mist)) 74%, var(--mist));
   padding: 24px 32px 44px;
 }
 
@@ -559,7 +562,58 @@ body {
    多欄街頭告示牌網格（融合版：告示牌骨架＋點陣紙面與塗鴉紙條）
    桌機兩塊並排、相反方向微傾；每個網站立於金屬立柱與斜紋底座上
    -------------------------------------------------------------------------- */
+/* 兩側各一支指向牌面的箭頭和一個十字。 */
+.board-accent {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (min-width: 1120px) {
+  .board-accent {
+    display: block;
+    top: 0;
+    width: 96px;
+    height: 100%;
+  }
+
+  .board-accent--left {
+    right: calc(100% + 12px);
+    transform: scaleX(-1);
+  }
+
+  .board-accent--right {
+    left: calc(100% + 12px);
+  }
+
+  .board-accent::before,
+  .board-accent::after {
+    content: "";
+    position: absolute;
+    background: var(--teal);
+    aspect-ratio: 1;
+  }
+
+  .board-accent::before {
+    top: 25%;
+    width: 40px;
+    mask: url("../assets/board/arrow-left.svg") center / contain no-repeat;
+  }
+
+  .board-accent::after {
+    top: 64%;
+    left: 56px;
+    width: 26px;
+    opacity: 0.7;
+    mask: url("../assets/board/cross.svg") center / contain no-repeat;
+  }
+
+  .board-accent--right::before { top: 56%; }
+  .board-accent--right::after { top: 14%; }
+}
+
 .sites-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   gap: 32px 44px;

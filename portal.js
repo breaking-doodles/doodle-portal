@@ -551,6 +551,12 @@ function renderSearchResults() {
  */
 function renderSites() {
   sitesContainer.innerHTML = "";
+  for (const side of ["left", "right"]) {
+    const accent = document.createElement("span");
+    accent.className = `board-accent board-accent--${side}`;
+    accent.setAttribute("aria-hidden", "true");
+    sitesContainer.append(accent);
+  }
 
   for (const site of orderedSites) {
     const currentEnv = siteEnvState.get(site.id) ?? getInitialSiteEnv(site);
