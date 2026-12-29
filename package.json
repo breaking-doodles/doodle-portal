@@ -6,6 +6,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/",
-    "start": "python -m http.server 4173"
+    "start": "python -m http.server 4173",
+    "brand:check": "node ../doodle-brand/tools/brand-check.mjs",
+    "brand:sync": "node ../doodle-brand/tools/brand-check.mjs --sync",
+    "brand:accept": "node ../doodle-brand/tools/brand-check.mjs --accept"
   }
 }
