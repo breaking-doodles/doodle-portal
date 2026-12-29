@@ -16,25 +16,34 @@ export async function derive(password, saltHex, iterations) {
   return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** 檢查密碼對不對。 */
-export async function checkPassword(password, config) {
-  return (await derive(password, config.salt, config.iterations)) === config.hash;
+/** 設定裡的雜湊值清單（支援多組密碼）。 */
+function hashesOf(config) {
+  return config.hashes || (config.hash ? [config.hash] : []);
 }
 
-/** 這台裝置是不是還在「記住 N 天」的期限內（換密碼後會自動失效）。 */
+/**
+ * 檢查密碼：任一組對就通過。
+ * 對的話回傳那組密碼的雜湊值（給 remember 用），不對回傳空字串。
+ */
+export async function checkPassword(password, config) {
+  const derived = await derive(password, config.salt, config.iterations);
+  return hashesOf(config).includes(derived) ? derived : "";
+}
+
+/** 這台裝置是不是還在「記住 N 天」的期限內（那組密碼被拿掉後會自動失效）。 */
 export function isRemembered(config, storage = globalThis.localStorage, now = Date.now()) {
   try {
     const saved = JSON.parse(storage.getItem(STORAGE_KEY) || "null");
-    return Boolean(saved && saved.hash === config.hash && saved.until > now);
+    return Boolean(saved && hashesOf(config).includes(saved.hash) && saved.until > now);
   } catch {
     return false;
   }
 }
 
-/** 記住這台裝置。 */
-export function remember(config, storage = globalThis.localStorage, now = Date.now()) {
+/** 記住這台裝置（記下是用哪一組密碼進來的）。 */
+export function remember(config, hash, storage = globalThis.localStorage, now = Date.now()) {
   const until = now + config.rememberDays * 24 * 60 * 60 * 1000;
-  storage.setItem(STORAGE_KEY, JSON.stringify({ hash: config.hash, until }));
+  storage.setItem(STORAGE_KEY, JSON.stringify({ hash, until }));
 }
 
 /** 忘記這台裝置（鎖定）。 */
