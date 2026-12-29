@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 14" preserveAspectRatio="none" fill="none">
+  <title>青色手繪底線</title>
+  <path
+    d="M3 9 C26 11.5, 50 5.5, 82 8.8 C114 11.5, 142 5.5, 176 8"
+    stroke="#40c2c2"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M16 12 C56 10.2, 108 11.8, 152 10.2"
+    stroke="#147f83"
+    stroke-opacity="0.4"
+    stroke-width="1.4"
+    stroke-linecap="round"
+  />
+</svg>
