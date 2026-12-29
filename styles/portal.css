@@ -1,0 +1,792 @@
+/* ==========================================================================
+   亂入中 Breaking Doodles — 工作人員入口網站樣式
+   顏色主要引用 styles/tokens.css 的變數（並附帶預設值以確保獨立預覽正常）
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--mist, #f6f8f7);
+  color: var(--charcoal, #414141);
+  font-family: "GenSekiGothic TW", "Noto Sans TC", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* 無障礙輔助：跳至主內容與螢幕閱讀器專用文字 */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--charcoal, #414141);
+  color: #ffffff;
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 全域焦點樣式：鍵盤操作清楚可見 */
+:focus-visible {
+  outline: 3px solid var(--pink, #e35097);
+  outline-offset: 2px;
+}
+
+/* 整體頁面容器 */
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   頂部品牌列
+   -------------------------------------------------------------------------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 32px 12px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 左上角粉紅指標圓角方塊（呼應 p1、p4 指標線起點） */
+.pin-dot {
+  width: 12px;
+  height: 18px;
+  border-radius: 2px 2px 6px 6px;
+  background-color: var(--pink, #e35097);
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.brand-wordmark-fallback {
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--pink, #e35097);
+  letter-spacing: 0.06em;
+}
+
+.site-subtitle {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--grey, #a7a9aa);
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--charcoal, #414141);
+  letter-spacing: 0.02em;
+}
+
+/* 右上角總連線狀態 */
+.header-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid color-mix(in srgb, var(--grey, #a7a9aa) 45%, transparent);
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--charcoal, #414141);
+  white-space: nowrap;
+}
+
+/* 狀態小燈 */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--grey, #a7a9aa);
+  flex-shrink: 0;
+  transition: background-color 180ms ease;
+}
+
+[data-state="online"] .status-dot {
+  background-color: var(--teal, #40c2c2);
+}
+
+[data-state="offline"] .status-dot {
+  background-color: var(--pink, #e35097);
+}
+
+[data-state="checking"] .status-dot {
+  background-color: var(--grey, #a7a9aa);
+}
+
+/* --------------------------------------------------------------------------
+   主內容區：左側指標牌 + 右側大 Logo 主視覺
+   -------------------------------------------------------------------------- */
+.portal-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+  align-items: start;
+  gap: 40px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 32px 48px;
+}
+
+/* 左側指標牌容器 */
+.signpost {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* 指標牌左側粉紅直線與底部箭頭 */
+.signpost-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+}
+
+.rail-line {
+  flex: 1;
+  width: 3px;
+  background-color: var(--pink, #e35097);
+  border-radius: 2px;
+}
+
+.rail-arrow {
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 11px solid var(--pink, #e35097);
+}
+
+.signpost-content {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-bottom: 12px;
+}
+
+.noscript-notice {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid var(--pink, #e35097);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   網站區塊（塗鴉牆、統計儀表板）
+   -------------------------------------------------------------------------- */
+.site-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.site-header-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-title {
+  margin: 0;
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--charcoal, #414141);
+  letter-spacing: 0.02em;
+}
+
+.site-rule {
+  flex: 1;
+  min-width: 32px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--grey, #a7a9aa) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* 單一網站的連線小燈 */
+.site-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--deep-teal, #147f83);
+}
+
+.site-status[data-state="offline"] {
+  color: var(--pink, #e35097);
+}
+
+.site-status[data-state="checking"] {
+  color: color-mix(in srgb, var(--charcoal, #414141) 70%, transparent);
+}
+
+/* 測試站 / 正式站切換開關（僅在 baseProduction 有值時顯示） */
+.env-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--teal, #40c2c2);
+}
+
+.env-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--deep-teal, #147f83);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.env-btn[aria-pressed="true"] {
+  background: var(--teal, #40c2c2);
+  color: #ffffff;
+}
+
+.site-note {
+  margin: -4px 0 2px;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--charcoal, #414141) 78%, var(--mist, #f6f8f7));
+}
+
+/* --------------------------------------------------------------------------
+   對話框形狀按鈕列（依 p7 輔助圖形：圓角框 + 左下小尾巴）
+   -------------------------------------------------------------------------- */
+.links-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* 統計儀表板 4 個連結在寬螢幕排成 2 欄 */
+.links-grid.is-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bubble-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 54px;
+  padding: 6px 10px 6px 18px;
+  background: #ffffff;
+  border: 2px solid color-mix(in srgb, var(--teal, #40c2c2) 55%, var(--grey, #a7a9aa));
+  border-radius: var(--radius-bubble, 24px);
+  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
+
+/* 對話框左下角小尾巴 */
+.bubble-card::before,
+.bubble-card::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.bubble-card::before {
+  bottom: -9px;
+  border-top: 9px solid color-mix(in srgb, var(--teal, #40c2c2) 55%, var(--grey, #a7a9aa));
+  border-right: 11px solid transparent;
+  transition: border-top-color 160ms ease;
+}
+
+.bubble-card::after {
+  bottom: -6px;
+  left: 22px;
+  border-top: 7px solid #ffffff;
+  border-right: 9px solid transparent;
+}
+
+.bubble-card:hover,
+.bubble-card:focus-within {
+  border-color: var(--teal, #40c2c2);
+  transform: translateY(-1px);
+}
+
+.bubble-card:hover::before,
+.bubble-card:focus-within::before {
+  border-top-color: var(--teal, #40c2c2);
+}
+
+/* 主要點擊連結（佔滿左側空間） */
+.bubble-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  color: var(--charcoal, #414141);
+  text-decoration: none;
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.bubble-link-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink, #e35097);
+  flex-shrink: 0;
+}
+
+/* 右側小動作按鈕群（複製、QR Code） */
+.bubble-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--grey, #a7a9aa) 45%, transparent);
+  background: var(--mist, #f6f8f7);
+  color: var(--charcoal, #414141);
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.action-btn:hover {
+  border-color: var(--deep-teal, #147f83);
+  color: var(--deep-teal, #147f83);
+  background: #ffffff;
+}
+
+.action-btn.is-copied {
+  border-color: var(--teal, #40c2c2);
+  background: var(--teal, #40c2c2);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   右側大 Logo 主視覺（hero.svg 載入與 .arrow 飛入動畫）
+   -------------------------------------------------------------------------- */
+.hero-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.hero-stage {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-stage svg,
+.hero-fallback {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 載入時讓 .arrow 群組「亂入」飛進來一次 */
+@keyframes arrow-fly-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(36px, -22px, 0) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-4px, 2px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-stage svg.is-animating .arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arrow-fly-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stage svg.is-animating .arrow:nth-of-type(2) { animation-delay: 70ms; }
+.hero-stage svg.is-animating .arrow:nth-of-type(3) { animation-delay: 140ms; }
+.hero-stage svg.is-animating .arrow:nth-of-type(4) { animation-delay: 210ms; }
+.hero-stage svg.is-animating .arrow:nth-of-type(5) { animation-delay: 280ms; }
+.hero-stage svg.is-animating .arrow:nth-of-type(6) { animation-delay: 350ms; }
+
+/* --------------------------------------------------------------------------
+   底部青色漸層 + 晶格網點裝飾
+   -------------------------------------------------------------------------- */
+.portal-footer {
+  position: relative;
+  margin-top: auto;
+  padding: 28px 32px 24px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--teal, #40c2c2) 22%, transparent) 100%
+  );
+  overflow: hidden;
+}
+
+.footer-halftone {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/halftone.svg");
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: auto 100%;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--charcoal, #414141);
+}
+
+.footer-logo {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+/* 規範 p1、p7 右下角長青色箭頭（左側粉紅小頭） */
+.footer-arrow {
+  position: relative;
+  width: 160px;
+  height: 8px;
+  background: var(--teal, #40c2c2);
+  border-left: 6px solid var(--pink, #e35097);
+  flex-shrink: 0;
+}
+
+.footer-arrow::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 14px solid var(--teal, #40c2c2);
+}
+
+/* --------------------------------------------------------------------------
+   QR Code 彈窗
+   -------------------------------------------------------------------------- */
+.qr-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  max-width: calc(100vw - 32px);
+  width: 360px;
+  box-shadow: 0 20px 48px rgba(65, 65, 65, 0.22);
+}
+
+.qr-dialog::backdrop {
+  background: rgba(65, 65, 65, 0.45);
+}
+
+.qr-dialog-card {
+  padding: 22px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 2px solid var(--teal, #40c2c2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qr-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qr-dialog-site {
+  margin: 0 0 2px;
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--deep-teal, #147f83);
+}
+
+.qr-dialog-title {
+  margin: 0;
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--charcoal, #414141);
+}
+
+.icon-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--grey, #a7a9aa) 45%, transparent);
+  background: var(--mist, #f6f8f7);
+  color: var(--charcoal, #414141);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--pink, #e35097);
+  color: var(--pink, #e35097);
+}
+
+.qr-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--mist, #f6f8f7);
+}
+
+.qr-canvas-wrap canvas {
+  display: block;
+  width: 220px;
+  height: 220px;
+  image-rendering: pixelated;
+}
+
+.qr-url-text {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--mist, #f6f8f7);
+  font-family: "Sarasa Mono TC", monospace;
+  font-size: 0.8rem;
+  color: var(--charcoal, #414141);
+  word-break: break-all;
+  text-align: center;
+}
+
+.qr-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bubble-action-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--teal, #40c2c2);
+  background: #ffffff;
+  color: var(--deep-teal, #147f83);
+  font-family: "Sarasa Mono TC", monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bubble-action-btn.primary {
+  background: var(--teal, #40c2c2);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   響應式設計：手機版（390x844 等小螢幕）
+   大 Logo 縮小移到頂端，按鈕排成單欄、整列可點
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .portal-main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 12px 20px 36px;
+  }
+
+  .hero-panel {
+    order: -1;
+    padding: 4px 0;
+  }
+
+  .hero-stage {
+    max-width: 240px;
+  }
+
+  .links-grid.is-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 20px 8px;
+    gap: 10px;
+  }
+
+  .site-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .signpost {
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .bubble-card {
+    padding: 6px 8px 6px 14px;
+    border-radius: 20px;
+  }
+
+  .bubble-link {
+    font-size: 0.95rem;
+    padding: 10px 4px;
+  }
+
+  .action-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  .action-btn-text {
+    display: none;
+  }
+
+  .portal-footer {
+    padding: 24px 20px 20px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-arrow {
+    width: 110px;
+  }
+}
+
+/* 尊重系統減少動態效果設定 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage svg.is-animating .arrow {
+    animation: none;
+  }
+
+  .bubble-card,
+  .action-btn,
+  .status-dot,
+  .env-btn {
+    transition: none;
+  }
+}
