@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <title>亂入中跑步小人與五支指向左側入口的箭頭</title>
+  <g fill="none" stroke="#40c2c2" stroke-width="2" opacity=".34">
+    <circle cx="223" cy="151" r="121" stroke-dasharray="14 10"/>
+    <circle cx="448" cy="323" r="131" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="143" cy="301" r="75" stroke="#e35097" stroke-dasharray="3 8"/>
+  </g>
+  <path fill="#a7a9aa" fill-opacity=".16" stroke="#a7a9aa" stroke-opacity=".42" stroke-width="2" d="M0 -90L9 -47L34 -83L27 -40L64 -64L40 -27L83 -34L47 -9L90 0L47 9L83 34L40 27L64 64L27 40L34 83L9 47L0 90L-9 47L-34 83L-27 40L-64 64L-40 27L-83 34L-47 9L-90 0L-47 -9L-83 -34L-40 -27L-64 -64L-27 -40L-34 -83L-9 -47Z" transform="translate(261 318) rotate(7)"/>
+  <g stroke-width="2" opacity=".52" fill="none">
+    <path stroke="#a7a9aa" d="M147 96h20m-10 -10v20M567 309h24m-12 -12v24M309 411h14m-7 -7v14"/>
+    <path stroke="#40c2c2" d="M81 267h14m-7 -7v14M367 61h18m-9 -9v18M521 146h12m-6 -6v12"/>
+    <path stroke="#e35097" d="M208 145h12m-6 -6v12M474 420h14m-7 -7v14"/>
+  </g>
+  <g transform="translate(218 86) scale(1.12)">
+  <g fill="#40c2c2" stroke="#e35097" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="225" cy="47" r="35.9"/>
+    <path d="M168 97.4h86.2c7.5 0 12.5 5.5 12.5 12.6v9.7c0 7.1-5.2 12.5-12.5 12.5H168Z"/>
+    <path d="m125 119.6-29.2 27.1c-2.7 2.4-5 3.7-9.2 3.7l-57.8-1.1c-7.3 0-12.7 5.4-12.7 12.7v48.2c0 7.2 5.5 12.5 12.7 12.5h81.8c5 0 8.3-1.7 10.9-5.5l28.5-42.6Z"/>
+    <path d="M69.7 47.5h89.5c5.6 0 10.2 3.1 12 8.6l27.6 85.5 50.5 100.9c4.3 8.3-1.4 18.4-11 18.4h-48.4c-5.5 0-9.1-2.6-11.4-7l-48.3-91c-1.7-3.2-2.4-5.6-3.1-9.4l-12.6-63.4c-1.2-5.8-6.2-10.1-12.5-10.1H69.7c-7 0-12.4-5.5-12.4-12.5V60c0-7 5.5-12.5 12.4-12.5Z"/>
+  </g>
+  </g>
+  <g fill="#40c2c2">
+    <g class="arrow" id="arrow-1">
+      <path transform="translate(21 193) scale(1.16)" d="M0 0L32 -32L43 -21L30 -8H73V8H30L43 21L32 32Z"/>
+    </g>
+    <g class="arrow" id="arrow-2">
+      <path transform="translate(246 74) rotate(-18) scale(.58)" d="M0 0L32 -32L43 -21L30 -8H73V8H30L43 21L32 32Z"/>
+    </g>
+    <g class="arrow" id="arrow-3">
+      <path transform="translate(548 219) scale(.96)" d="M0 0L32 -32L43 -21L30 -8H73V8H30L43 21L32 32Z"/>
+    </g>
+    <g class="arrow" id="arrow-4">
+      <path transform="translate(511 377) rotate(22) scale(.66)" d="M0 0L32 -32L43 -21L30 -8H73V8H30L43 21L32 32Z"/>
+    </g>
+    <g class="arrow" id="arrow-5">
+      <path transform="translate(115 357) scale(1.32)" d="M0 0L32 -32L43 -21L30 -8H73V8H30L43 21L32 32Z"/>
+    </g>
+  </g>
+</svg>
