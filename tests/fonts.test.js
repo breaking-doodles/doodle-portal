@@ -1,0 +1,22 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+const read = (name) => readFileSync(new URL(name, root), "utf8");
+
+test("頁面上的中文字都在字檔裡（沒過就跑 python tools/subset-fonts.py）", () => {
+  const charset = new Set(read("fonts/charset.txt").trim());
+  const files = ["index.html", "links.js", ...readdirSync(root).filter((f) => /^portal.*\.js$/.test(f))];
+  const missing = new Set();
+  for (const f of files) {
+    if (!existsSync(new URL(f, root))) continue;
+    for (const ch of read(f)) {
+      // 只檢查中日韓文字與全形標點，略過表情符號
+      const cp = ch.codePointAt(0);
+      const isCjk = (cp >= 0x3000 && cp <= 0x9fff) || (cp >= 0xff00 && cp <= 0xffef);
+      if (isCjk && !charset.has(ch)) missing.add(ch);
+    }
+  }
+  assert.deepEqual([...missing], [], `字檔缺這些字：${[...missing].join("")}`);
+});
