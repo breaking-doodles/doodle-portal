@@ -1,0 +1,11 @@
+{
+  "name": "exhibition-portal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "亂入中工作人員入口網站",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python -m http.server 4173"
+  }
+}
