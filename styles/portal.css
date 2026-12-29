@@ -581,7 +581,7 @@ body {
   --tilt: 0.8deg;
 }
 
-/* 牌子上方亂入小圖釘（奇數牌右上粉紅圖釘、偶數牌左上青色圖釘，避開四角螺絲） */
+/* 牌子上方亂入小圖釘（奇數牌右上粉紅圖釘、偶數牌左上青色圖釘） */
 .site-signpost::after {
   content: "";
   position: absolute;
@@ -677,7 +677,7 @@ body {
     4px 5px 0 var(--teal, #40c2c2);
 }
 
-/* 四個角落的金屬螺絲（單一偽元素繪製四角，保留 ::after 給角落紙膠帶） */
+/* 下方兩角保留金屬螺絲，上方留給圖釘和膠帶 */
 .site-body::before {
   content: "";
   position: absolute;
@@ -691,8 +691,6 @@ body {
     transparent 5.2px
   );
   background:
-    var(--bolt) left top / 11px 11px no-repeat,
-    var(--bolt) right top / 11px 11px no-repeat,
     var(--bolt) left bottom / 11px 11px no-repeat,
     var(--bolt) right bottom / 11px 11px no-repeat;
 }
@@ -869,9 +867,11 @@ body {
 
 /* --------------------------------------------------------------------------
    貼在告示牌上的紙條連結按鈕（一律單欄排列）
-   上緣小紙膠帶＋交錯微傾斜＋右下折角；需密碼項目改淡粉紅紙條＋粉紅左色條
+   上緣小紙膠帶＋水平排列＋右下折角；需密碼項目改淡粉紅紙條＋粉紅左色條
    -------------------------------------------------------------------------- */
 .links-grid {
+  /* 抵銷牌面傾角，讓各列文字和按鈕對齊 */
+  rotate: calc(0deg - var(--tilt, 0deg));
   position: relative;
   z-index: 1;
   display: grid;
@@ -895,7 +895,6 @@ body {
   border-left: 5px solid var(--teal, #40c2c2);
   border-radius: 2px;
   box-shadow: 3px 3px 0 color-mix(in srgb, var(--charcoal, #414141) 10%, transparent);
-  transform: rotate(-0.45deg);
   transition:
     transform 160ms ease,
     box-shadow 160ms ease,
@@ -903,16 +902,10 @@ body {
     background-color 160ms ease;
 }
 
-/* 交錯淡淡紙張底色與細微角度，像手工貼上去的紙條 */
+/* 交錯紙張底色 */
 .bubble-card:nth-child(even) {
   background: var(--mist, #f6f8f7);
-  transform: rotate(0.4deg);
 }
-
-.bubble-card:nth-child(3n) {
-  transform: rotate(-0.3deg);
-}
-
 /* 需要密碼的管理後台紙條：淡粉紅紙條＋粉紅左色條 */
 .bubble-card:has(.lock-badge) {
   background: color-mix(in srgb, var(--pink, #e35097) 8%, #ffffff);
@@ -943,19 +936,13 @@ body {
 .bubble-card:nth-child(2n)::before {
   left: 42px;
   width: 34px;
-  background: color-mix(in srgb, var(--pink, #e35097) 24%, transparent);
-  border-left-color: color-mix(in srgb, var(--pink, #e35097) 48%, transparent);
-  border-right-color: color-mix(in srgb, var(--pink, #e35097) 48%, transparent);
   transform: rotate(2.8deg);
 }
 
-.bubble-card:nth-child(3n)::before {
-  left: 14px;
-  width: 44px;
-  background: color-mix(in srgb, var(--grey, #a7a9aa) 34%, transparent);
-  border-left-color: color-mix(in srgb, var(--charcoal, #414141) 32%, transparent);
-  border-right-color: color-mix(in srgb, var(--charcoal, #414141) 32%, transparent);
-  transform: rotate(-1.8deg);
+.bubble-card:has(.lock-badge)::before {
+  background: color-mix(in srgb, var(--pink, #e35097) 24%, transparent);
+  border-left-color: color-mix(in srgb, var(--pink, #e35097) 48%, transparent);
+  border-right-color: color-mix(in srgb, var(--pink, #e35097) 48%, transparent);
 }
 
 /* 右下角小紙角折痕 */
