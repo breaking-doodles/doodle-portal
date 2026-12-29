@@ -13,53 +13,92 @@
   <a class="skip-link" href="#main-content">跳至主要內容</a>
 
   <div class="page-shell">
-    <!-- 頂部品牌列：左側粉紅「亂入中」字標，右側總連線狀態 -->
-    <header class="site-header">
-      <div class="brand-lockup">
-        <span class="pin-dot" aria-hidden="true"></span>
-        <img
-          class="brand-wordmark"
-          src="assets/wordmark.svg"
-          alt="亂入中 Breaking Doodles"
-          onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-        >
-        <span class="brand-wordmark-fallback" hidden>亂入中</span>
-        <h1 class="site-subtitle">工作人員快捷入口</h1>
-      </div>
+    <!-- 頂部品牌橫幅：背景載入 assets/hero-banner.svg，缺圖時呈現淡青色漸層 -->
+    <header class="portal-banner" id="portal-banner">
+      <div class="banner-bg-fallback" aria-hidden="true"></div>
+      <div class="banner-art" id="banner-art" aria-hidden="true"></div>
 
-      <div class="header-status" id="overall-status" role="status" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="status-text">連線檢查中…</span>
+      <div class="banner-inner">
+        <div class="banner-brand-col">
+          <div class="brand-lockup">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <img
+              class="brand-wordmark"
+              src="assets/wordmark.svg"
+              alt="亂入中 Breaking Doodles"
+              width="280"
+              height="97"
+              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
+            >
+            <span class="brand-wordmark-fallback" hidden>亂入中</span>
+            <h1 class="site-subtitle">工作人員快捷入口</h1>
+          </div>
+
+          <div class="banner-pointer" aria-hidden="true">
+            <span class="banner-pointer-bar"></span>
+          </div>
+        </div>
+
+        <div class="header-status" id="overall-status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">連線檢查中…</span>
+        </div>
       </div>
     </header>
 
-    <!-- 主內容區：左側指標牌連結清單，右側大 Logo 主視覺 -->
+    <!-- 主內容區：搜尋與常用（達門檻才顯示）＋ 多欄路牌網格 -->
     <main id="main-content" class="portal-main">
-      <section class="signpost" aria-label="展覽常用網址">
-        <div class="signpost-rail" aria-hidden="true">
-          <span class="rail-line"></span>
-          <span class="rail-arrow"></span>
+      <!-- 搜尋列與常用釘選列：總連結數 < features.searchFrom 時隱藏 -->
+      <section class="discovery-bar" id="discovery-bar" aria-label="搜尋與常用連結" hidden>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜尋網站、連結或標籤…"
+            aria-label="搜尋網站、連結或標籤"
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            aria-label="清空搜尋"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
 
-        <div class="signpost-content" id="sites-container">
-          <!-- 由 portal.js 依 links.js 動態產生 -->
-          <noscript>
-            <p class="noscript-notice">此入口網站需要啟用 JavaScript 才能顯示快捷按鈕與 QR Code。</p>
-          </noscript>
+        <div class="pinned-strip" aria-label="常用連結">
+          <span class="pinned-heading">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9z" />
+            </svg>
+            <span>常用</span>
+          </span>
+          <div class="pinned-list" id="pinned-list"></div>
         </div>
       </section>
 
-      <!-- 右側（手機版移至頂端）大 Logo 主視覺，載入 assets/hero.svg 並對 .arrow 做飛入動畫 -->
-      <aside class="hero-panel" aria-hidden="true">
-        <div class="hero-stage" id="hero-stage">
-          <img
-            class="hero-fallback"
-            src="assets/hero.svg"
-            alt=""
-            onerror="this.hidden=true;"
-          >
-        </div>
-      </aside>
+      <!-- 搜尋結果區（輸入關鍵字時顯示） -->
+      <section class="search-results" id="search-results" aria-label="搜尋結果" hidden></section>
+
+      <!-- 多欄路牌網格（由 portal.js 依 links.js 動態產生） -->
+      <div class="sites-grid" id="sites-container">
+        <noscript>
+          <p class="noscript-notice">此入口網站需要啟用 JavaScript 才能顯示快捷按鈕與 QR Code。</p>
+        </noscript>
+      </div>
     </main>
 
     <!-- 底部青色漸層與晶格網點裝飾 -->
@@ -71,6 +110,8 @@
             class="footer-logo"
             src="assets/logo-mark.svg"
             alt=""
+            width="284"
+            height="273"
             aria-hidden="true"
             onerror="this.hidden=true;"
           >
@@ -109,7 +150,7 @@
     </div>
   </dialog>
 
-  <!-- 螢幕閱讀器通知區（複製成功等回饋） -->
+  <!-- 螢幕閱讀器通知區（複製成功、釘選與搜尋狀態回饋） -->
   <div class="sr-only" id="sr-announcer" role="status" aria-live="polite"></div>
 
   <script type="module" src="portal.js"></script>

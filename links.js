@@ -1,30 +1,93 @@
 /**
- * 亂入中 Breaking Doodles 展覽入口網站 — 網址設定檔
+ * 亂入中 Breaking Doodles 展覽入口網站 — 網址與功能設定檔
  * 之後若要新增、修改網址，或填入統計儀表板正式站網址，只需要改這個檔案。
+ */
+
+/** 功能開關設定：總連結數達到 searchFrom（預設 12）才顯示搜尋列與常用列 */
+export const features = {
+  searchFrom: 12,
+};
+
+/**
+ * 網站與連結清單
+ * 網站選填欄位：note, category, order, baseProduction, defaultEnv, badge
+ * 連結選填欄位：path 或 url（二選一）, order, tags, defaultPinned, qr, locked
  */
 export const sites = [
   {
     id: "doodle",
     name: "塗鴉牆",
     note: "觀眾用手機畫畫，出現在大螢幕",
+    category: "現場互動",
+    order: 1,
     base: "https://demo.olt.qzz.io",
     links: [
-      { id: "draw", name: "手機投稿", path: "/", qr: true },
-      { id: "screen", name: "公播大螢幕", path: "/screen" },
-      { id: "admin", name: "管理後台", path: "/admin", locked: true },
+      {
+        id: "draw",
+        name: "手機投稿",
+        path: "/",
+        order: 1,
+        tags: ["手機", "投稿", "畫畫", "QR"],
+        defaultPinned: true,
+        qr: true,
+      },
+      {
+        id: "screen",
+        name: "公播大螢幕",
+        path: "/screen",
+        order: 2,
+        tags: ["投影", "大屏", "公播"],
+      },
+      {
+        id: "admin",
+        name: "管理後台",
+        path: "/admin",
+        order: 3,
+        tags: ["後台", "管理", "審核"],
+        locked: true,
+      },
     ],
   },
   {
     id: "stats",
     name: "統計儀表板",
     note: "各作品的人次、投稿與瀏覽",
+    category: "數據監控",
+    order: 2,
     base: "https://exhibition-console-test.exhibition-dashboard.workers.dev",
     baseProduction: "", // 正式站上線後填入，例如 "https://..."
+    defaultEnv: "test",
+    badge: "測試站",
     links: [
-      { id: "stats-admin", name: "管理後台", path: "/", locked: true },
-      { id: "stats-display", name: "大螢幕：趨勢總覽", path: "/#display" },
-      { id: "stats-poster", name: "大螢幕：主視覺海報", path: "/#poster" },
-      { id: "stats-compare", name: "大螢幕：每日比較", path: "/#compare" },
+      {
+        id: "stats-admin",
+        name: "管理後台",
+        path: "/",
+        order: 1,
+        tags: ["後台", "管理", "統計"],
+        locked: true,
+      },
+      {
+        id: "stats-display",
+        name: "大螢幕：趨勢總覽",
+        path: "/#display",
+        order: 2,
+        tags: ["大屏", "趨勢", "數據"],
+      },
+      {
+        id: "stats-poster",
+        name: "大螢幕：主視覺海報",
+        path: "/#poster",
+        order: 3,
+        tags: ["大屏", "海報", "主視覺"],
+      },
+      {
+        id: "stats-compare",
+        name: "大螢幕：每日比較",
+        path: "/#compare",
+        order: 4,
+        tags: ["大屏", "比較", "每日"],
+      },
     ],
   },
 ];
@@ -39,6 +102,9 @@ export function getSiteBase(site, env = "test") {
   if (env === "production" && site.baseProduction) {
     return site.baseProduction.replace(/\/+$/, "");
   }
+  if (!site.base) {
+    return "";
+  }
   return site.base.replace(/\/+$/, "");
 }
 
@@ -49,7 +115,7 @@ export function getSiteBase(site, env = "test") {
  * @returns {string}
  */
 export function buildLinkUrl(base, path) {
-  const cleanBase = base.replace(/\/+$/, "");
+  const cleanBase = (base ?? "").replace(/\/+$/, "");
   if (!path || path === "/") {
     return `${cleanBase}/`;
   }
@@ -57,4 +123,18 @@ export function buildLinkUrl(base, path) {
     return `${cleanBase}${path}`;
   }
   return `${cleanBase}/${path}`;
+}
+
+/**
+ * 取得單一連結的完整網址：若有設定 url 則直接使用，否則由網站 base 與 path 組合
+ * @param {object} site - 網站設定物件
+ * @param {object} link - 連結設定物件
+ * @param {"test"|"production"} env - 環境選項
+ * @returns {string}
+ */
+export function resolveLinkUrl(site, link, env = "test") {
+  if (link.url) {
+    return link.url;
+  }
+  return buildLinkUrl(getSiteBase(site, env), link.path);
 }
