@@ -146,3 +146,62 @@ export const sites = [
 - `npm test` 全部通過。
 - 1440×900 和 390×844 兩種大小截圖看起來都對，沒有破版。
 - 沒有任何外部網路資源（除了連線檢查本身）。
+
+---
+
+# 規格 v2：改版決定（2026-12-29，Claude、agy、codex 三方討論後）
+
+v1 的「左按鈕＋右主視覺」在手機會切邊、桌機下半部空白，也撐不住之後變多的網頁。改成下面的版面，**以本節為準**，和上面衝突時照這裡做。
+
+## 版面
+
+```text
+桌機 1440
+┌────────────────────────────────────────────────────────────┐
+│ 橫幅（約 160px 高，assets/hero-banner.svg 當背景圖層）       │
+│ ▌亂入中｜工作人員快捷入口          跑步小人跨出下緣  ● 連線中 │
+│ ━━━━━━━━━━━━━━━━━━━▶          （箭頭指向下方第一組）        │
+├────────────────────────────────────────────────────────────┤
+│ [ / 搜尋 ]  ★ 常用 (...)      ← 連結滿 12 個才出現         │
+│                                                            │
+│ │塗鴉牆 ┄┄┄┄┄┄┄┄ ●連得到    │統計儀表板 [測試|正式] ●     │
+│ │(手機投稿        ⧉ ▦)      │(管理後台 🔒        ⧉)      │
+│ │(公播大螢幕        ⧉)      │(大螢幕：趨勢總覽    ⧉)      │
+│ │(管理後台 🔒       ⧉)      │(大螢幕：主視覺海報  ⧉)      │
+│ ▼                          │(大螢幕：每日比較    ⧉)      │
+│                            ▼                              │
+└░░░░░░ 青色漸層＋晶格網點（assets/halftone.svg repeat-x）░░░▶┘
+
+手機 390：橫幅縮到約 88px，跑步小人縮小放右側；路牌單欄，按鈕整列可點。
+```
+
+- **網站排成多欄網格**：`grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr))`。兩個網站就兩欄，網站變多自動換行。每個網站裡面的連結一律**單欄**，拿掉「滿 4 個就自動雙欄」的判斷。
+- **路牌，不是卡片**：每個網站只有「左側粉紅直線＋底部箭頭＋虛線標題分隔」，不要白底、不要圓角大框、不要陰影。白色只留給對話框按鈕。
+- **裝飾打破網格，操作維持整齊**：箭頭、十字、虛線圓可以錯位、跨出橫幅；文字和按鈕永遠對齊。
+- **搜尋與常用**：程式現在就寫好，但總連結數 `< features.searchFrom`（預設 12）時整區隱藏。
+  - `/` 聚焦搜尋，`Enter` 開第一筆，`Esc` 清空；比對名稱、網站名稱、`tags`。
+  - 常用：預設取 `defaultPinned: true` 的連結；每個按鈕可加星號釘選，存 `localStorage`（鍵用 `siteId/linkId`）。
+  - **常用列和搜尋結果必須同時顯示網站名稱**（例如「塗鴉牆・管理後台」），正式／測試也要標，避免開錯後台。
+- **手機切邊修正**：所有單欄 grid 用 `minmax(0, 1fr)`，直接子項 `min-width: 0`；版面容器 `align-content: start`；SVG 容器 `display:block` 並設 `aspect-ratio`。測試要檢查 390 寬時沒有橫向溢出（可用 Chrome headless 量 `document.documentElement.scrollWidth <= innerWidth`，或至少靜態檢查 CSS 沒有裸的 `1fr` 單欄）。
+
+## links.js 擴充欄位（全部選填，向下相容）
+
+```js
+export const features = { searchFrom: 12 };
+// 網站：{ id, name, note, category, order, base, baseProduction, defaultEnv, badge, links }
+// 連結：{ id, name, path, url, order, tags, defaultPinned, qr, locked }
+```
+
+- `path` 和 `url` 二選一：`url` 給完整外部網址，不用湊 `base`。
+- `defaultEnv` 取代 `portal.js` 寫死的 `site.id === "stats"` 判斷。
+- `badge` 例如「測試站」，正式站網址填入後顯示切換。
+- 目前資料補上：手機投稿 `defaultPinned`、tags（例：公播大螢幕 `["投影", "大屏"]`）。
+
+## 分工
+
+| 誰 | 分支 | 檔案 |
+|---|---|---|
+| codex | `art/hero-banner` | 新增 `assets/hero-banner.svg`（寬橫幅，`viewBox="0 0 1440 200"`，以 `preserveAspectRatio="xMidYMid slice"` 在手機裁切時主體仍在右側可見）。內容：淡灰塗鴉線稿／星芒／虛線圓／晶格網點；跑步小人（官方 Logo 路徑）在右側約 x=1050～1250，略超出下緣；3～5 支 `<g class="arrow" id="arrow-N">` 青色粗箭頭，至少兩支指向左下方。不要放文字。舊的 `hero.svg` 保留不刪。 |
+| agy | `feat/layout-v2` | `index.html`、`styles/portal.css`、`portal.js`、`links.js`、`tests/`、`README.md` |
+
+字檔瘦身與部署由 Claude 處理，兩邊都不要動 `fonts/`。
