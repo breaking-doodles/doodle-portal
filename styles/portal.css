@@ -1,7 +1,4 @@
-/* ==========================================================================
-   亂入中 Breaking Doodles — 工作人員入口網站樣式（規格 v4「定位線」）
-   一條粉紅定位線貫穿全頁，連結是掛在線上的對話框（參考視覺規範 p9）
-   ========================================================================== */
+/* 亂入中 工作人員入口網站 v5 展場節目表 */
 
 *,
 *::before,
@@ -12,10 +9,6 @@
 :root {
   /* 內容寬度和登入卡片一樣（960px），登入前後版面不會突然變大 */
   --page-width: 960px;
-  --gutter: 32px;
-  /* 定位線到文字的距離 */
-  --axis-gap: 28px;
-  --page-edge: max(var(--gutter), calc((100% - var(--page-width)) / 2 + var(--gutter)));
   --heading-font: "Sarasa Mono TC", "Microsoft JhengHei", monospace;
   --body-font: "GenSekiGothic TW", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --teal-ink: #006f73;
@@ -81,124 +74,67 @@ body {
   overflow-x: clip;
 }
 
-/* --------------------------------------------------------------------------
-   定位線：頂端的粉紅定位標＋一路到底的直線
-   -------------------------------------------------------------------------- */
+/* 粉紅定位線：整頁的主軸，從橫幅下緣的碰撞點往下長（上段被橫幅蓋住） */
 .axis {
+  --axis-x: 50%;
   position: absolute;
-  z-index: 2;
+  z-index: 0;
   top: 0;
   bottom: 0;
-  left: var(--page-edge);
+  left: calc(var(--axis-x) - 1.5px);
   width: 3px;
   background: var(--pink);
   transform-origin: top;
   animation: axis-drop 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   pointer-events: none;
 }
-
-.axis::before {
-  content: "";
-  position: absolute;
-  top: 18px;
-  left: 50%;
-  width: 18px;
-  height: 28px;
-  translate: -50% 0;
-  background: url("../assets/marker-pin.svg") center / contain no-repeat;
-}
-
 @keyframes axis-drop {
   from { transform: scaleY(0); }
 }
+.portal-banner, .portal-main, .portal-footer { position: relative; }
+.portal-main, .banner-inner, .footer-inner { z-index: 1; }
 
-/* --------------------------------------------------------------------------
-   橫幅
-   -------------------------------------------------------------------------- */
-.portal-banner {
-  position: relative;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--teal) 78%, #ffffff) 0%,
-    color-mix(in srgb, var(--teal) 30%, #ffffff) 52%,
-    var(--mist) 100%
-  );
-}
-
-/* 橫向刻度線：和定位線交叉成座標軸 */
+/* 橫向刻度線：兩隻吉祥物站在線上，在交叉點相撞 */
 .banner-ruler {
   position: absolute;
   inset: auto 0 0;
   height: 13px;
+  translate: 0 50%;
   background:
     linear-gradient(var(--pink), var(--pink)) 0 50% / 100% 2px no-repeat,
-    repeating-linear-gradient(90deg, var(--pink) 0 1.5px, transparent 1.5px 20px);
-  translate: 0 50%;
-  opacity: 0.8;
+    repeating-linear-gradient(90deg, var(--pink) 0 1.5px, transparent 1.5px 20px) 50% 0;
 }
 
-/* 兩條線交會處的顆粒星芒 */
-.banner-ruler::before {
-  content: "";
-  position: absolute;
-  left: var(--page-edge);
-  top: 50%;
-  width: 81px;
-  aspect-ratio: 162 / 164;
-  translate: calc(-50% - 34px) -50%;
-  background: url("../assets/starburst-rough.webp") center / contain no-repeat;
-  z-index: -1;
+.portal-banner {
+  background: url("../assets/halftone.svg") center top / auto 70px repeat-x,
+    linear-gradient(180deg, #64cfcf, #a4e0df 34%, var(--mist) 100%);
 }
-
+.banner-inner, .portal-main, .footer-inner {
+  width: min(var(--page-width), 100% - 32px);
+  margin-inline: auto;
+}
 .banner-inner {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  width: 100%;
-  max-width: var(--page-width);
-  min-height: 176px;
-  margin: 0 auto;
-  padding: 14px var(--gutter) 14px calc(var(--gutter) + var(--axis-gap));
-}
-
-.banner-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  flex: 0 1 400px;
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+  align-items: center;
+  min-height: 150px;
 }
-
-.brand-lockup {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 6px 16px;
+.banner-main { display: contents; }
+.brand-wordmark { display: block; width: 184px; height: auto; }
+.site-subtitle { margin: 6px 0 0; font: 700 20px/1.4 var(--heading-font); letter-spacing: .12em; }
+.duo {
+  grid-area: 1 / 2;
+  align-self: end;
+  position: relative;
+  height: 128px;
+  background: url("../assets/starburst-rough.webp") 50% 62% / 81px no-repeat;
 }
-
-.brand-wordmark {
-  display: block;
-  width: auto;
-  height: 52px;
-}
-
-.site-subtitle {
-  margin: 0;
-  font: 700 1.15rem / 1.4 var(--heading-font);
-}
-
-.banner-lockup {
-  flex: 0 1 270px;
-  min-width: 0;
-  width: 270px;
-  height: auto;
-}
-
-/* --------------------------------------------------------------------------
-   紅綠燈路牌：整體連線狀態
-   -------------------------------------------------------------------------- */
+.duo img { position: absolute; bottom: -2px; height: auto; }
+.duo img:first-child { width: 34%; right: 53%; transform: rotate(6deg); }
+.duo img:last-child { width: 45%; left: 53%; transform: rotate(4deg); }
+.search-field { grid-column: 3; justify-self: end; width: 296px; }
+.signal { top: 14px; right: 0; }
 .status-dot {
   flex: none;
   width: 10px;
@@ -212,8 +148,6 @@ body {
 
 .signal {
   position: absolute;
-  top: 14px;
-  right: var(--gutter);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -278,9 +212,6 @@ body {
   .signal[data-state="offline"] .signal-lamp--stop { opacity: 0; }
 }
 
-/* --------------------------------------------------------------------------
-   搜尋
-   -------------------------------------------------------------------------- */
 .search-field {
   display: flex;
   align-items: center;
@@ -326,8 +257,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -350,51 +281,49 @@ body {
   text-align: center;
 }
 
-/* --------------------------------------------------------------------------
-   群組：左邊名稱、右邊連結
-   -------------------------------------------------------------------------- */
-.portal-main {
-  flex: 1;
-  width: 100%;
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 28px var(--gutter) 28px calc(var(--gutter) + var(--axis-gap));
-}
-
-.sites-list,
-.link-group {
+.portal-main { flex: 1; }
+.sites-list, #search-results .links-grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 32px;
+}
+.sites-list .link-group {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
+[data-site-id="art-tools"] { grid-row: span 2; }
 
-.sites-list {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 30px;
-}
-
-.link-group {
-  position: relative;
-  grid-template-columns: 204px minmax(0, 1fr);
-  gap: 12px 20px;
-  align-items: start;
-}
-
-/* 定位線上的刻度，標出每一組的起點 */
-.link-group::before {
+/* 每組從標題左右各拉一小段粉紅線接到定位線；朝外的那段會被 .sites-list 裁掉，
+   所以新增網站時不用管它排在哪一欄 */
+.search-results { margin-top: 18px; }
+.sites-list { overflow-x: clip; }
+.sites-list .link-group { position: relative; }
+.sites-list .link-group::before {
   content: "";
   position: absolute;
-  top: 14px;
-  left: calc(var(--axis-gap) * -1 - 6px);
-  width: 15px;
+  top: 0;
+  inset-inline: -16px;
   height: 3px;
-  background: var(--pink);
+  background:
+    linear-gradient(var(--pink), var(--pink)) left / 16px 100% no-repeat,
+    linear-gradient(var(--pink), var(--pink)) right / 16px 100% no-repeat;
+  pointer-events: none;
 }
-
+.group-head {
+  padding: 6px 8px 6px 14px;
+  background: linear-gradient(106deg, #a4e0df, #e1f4f2 82%, var(--mist) 82%);
+  border-top: 2px solid var(--charcoal);
+}
 .pinned-group {
+  display: flex;
   align-items: center;
-  margin-bottom: 22px;
+  gap: 16px;
+  margin: 18px 0;
 }
-
+.pinned-group .group-head { flex: none; padding: 0; background: none; border: none; }
+.pinned-list { flex: 1; max-height: 96px; overflow-y: auto; }
+.pinned-chip:focus-visible { outline-offset: -4px; }
 .group-head {
   display: flex;
   flex-wrap: wrap;
@@ -409,15 +338,15 @@ body {
 }
 
 .group-note {
-  flex-basis: 100%;
-  margin: 0;
+  margin: 0 0 0 auto;
   font-size: 0.875rem;
   color: var(--muted);
 }
 
 .site-badge {
   padding: 1px 7px;
-  border: 1.5px dashed var(--pink);
+  background: #942154;
+  color: white;
   border-radius: 4px;
   font: 700 0.78rem / 1.4 var(--heading-font);
 }
@@ -480,7 +409,7 @@ body {
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 16px;
   border-radius: 999px;
   background: var(--teal);
@@ -500,7 +429,7 @@ body {
 .pinned-chip-text {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .pinned-empty,
@@ -510,62 +439,30 @@ body {
   color: var(--muted);
 }
 
-/* --------------------------------------------------------------------------
-   對話框連結（規範 p7、p9）
-   -------------------------------------------------------------------------- */
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 14px;
-  min-width: 0;
-}
-
+/* 不撐高：兩欄的每一列維持同樣高度 */
+.links-grid { display: grid; align-content: start; }
+#search-results .links-grid { row-gap: 0; }
 .bubble-card {
-  --line: var(--teal);
-  --fill: #ffffff;
-  position: relative;
   display: flex;
   align-items: center;
-  min-width: 0;
-  min-height: 48px;
-  padding-right: 8px;
-  background: var(--fill);
-  border: 2px solid var(--line);
-  border-radius: 24px;
+  min-height: 50px;
+  background: white;
+  border-bottom: 1px solid #bbd5d3;
 }
-
-/* 尾巴：先畫外框色，再疊一塊底色 */
-.bubble-card::before,
-.bubble-card::after {
-  content: "";
-  position: absolute;
-  left: 24px;
-  top: calc(100% - 1px);
-  width: 20px;
-  height: 14px;
-  background: var(--line);
-  clip-path: polygon(20% 0, 100% 0, 0 100%);
-  pointer-events: none;
+.bubble-card:is(:hover, :focus-within) {
+  background: #ddf6f5;
 }
-
-.bubble-card::after {
-  left: 27px;
-  top: calc(100% - 2px);
-  width: 13.5px;
-  height: 11px;
-  background: var(--fill);
-}
-
-.bubble-card:hover,
-.bubble-card:focus-within {
-  --line: var(--teal-ink);
-  --fill: color-mix(in srgb, var(--teal) 16%, #ffffff);
-}
-
+/* 搜尋第一筆：粉紅邊線＋Enter 鍵帽，和滑鼠指到的底色分開 */
 .bubble-card.is-top-match {
-  --line: var(--pink);
+  box-shadow: inset 4px 0 var(--pink);
 }
-
+.is-top-match .bubble-link::after {
+  content: "Enter" / "";
+  padding: 1px 7px;
+  border: 1.5px solid var(--pink);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
 .bubble-link {
   flex: 1;
   min-width: 0;
@@ -573,17 +470,14 @@ body {
   align-items: center;
   gap: 8px;
   align-self: stretch;
-  padding: 8px 6px 8px 20px;
-  border-radius: 24px;
+  padding: 6px 4px 6px 14px;
   color: inherit;
   font: 700 1.02rem / 1.35 var(--heading-font);
   text-decoration: none;
 }
 
 .bubble-link-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .bubble-link-site {
@@ -608,8 +502,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 12px;
@@ -666,7 +560,8 @@ body {
    -------------------------------------------------------------------------- */
 .portal-footer {
   position: relative;
-  padding: 22px 0 18px;
+  margin-top: 16px;
+  padding: 14px 0;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--teal) 46%, #ffffff));
 }
 
@@ -687,7 +582,7 @@ body {
   gap: 12px 20px;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 var(--gutter) 0 calc(var(--gutter) + var(--axis-gap));
+
 }
 
 .footer-brand {
@@ -758,8 +653,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1.5px solid color-mix(in srgb, var(--grey, #a7a9aa) 45%, transparent);
   background: var(--mist, #f6f8f7);
@@ -829,89 +724,45 @@ body {
   color: #193938;
 }
 
-/* --------------------------------------------------------------------------
-   平板與手機
-   -------------------------------------------------------------------------- */
-@media (max-width: 860px) {
-  .link-group {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .banner-lockup {
-    flex-basis: 260px;
-  }
+.gate-lock-btn, .env-btn, .search-input, .bubble-link { min-height: 44px; }
+.action-btn:last-child .action-btn-text { left: auto; right: 0; translate: none; }
+.bubble-link:focus-visible, .action-btn:focus-visible { outline-offset: -3px; }
+
+
+/* 手機沒有實體鍵盤，不顯示快捷鍵提示 */
+@media (max-width: 660px), (hover: none) {
+  .search-kbd { display: none; }
+  .is-top-match .bubble-link::after { content: none; }
 }
 
-@media (max-width: 600px) {
-  :root {
-    --gutter: 16px;
-    --axis-gap: 20px;
-  }
-
-  .banner-inner {
-    min-height: 0;
-    padding-top: 18px;
-    padding-bottom: 26px;
-  }
-
-  .banner-main {
-    flex: 1;
-    gap: 14px;
-  }
-
-  .brand-lockup {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .brand-wordmark {
-    height: 40px;
-  }
-
-  .banner-lockup {
-    display: none;
-  }
-
-  .search-kbd {
-    display: none;
-  }
-
-  .portal-main {
-    padding-top: 28px;
-  }
-
-  .pinned-group {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .links-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .bubble-card {
-    min-height: 52px;
-    border-radius: 26px;
-  }
-
-  .action-btn {
-    width: 44px;
-    height: 44px;
-  }
-
-  .banner-ruler::before {
-    width: 54px;
-    translate: calc(-50% - 6px) -50%;
-  }
+@media (max-width: 850px) {
+  /* 單欄：定位線移到左邊，內容往右讓開 */
+  .axis { --axis-x: 17px; }
+  .banner-inner, .portal-main, .footer-inner { width: auto; margin-inline: 36px 16px; }
+  .sites-list, #search-results .links-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-site-id="art-tools"] { grid-row: auto; }
+  .sites-list { overflow-x: visible; }
+  .sites-list .link-group::before { inset-inline: -19px auto; width: 19px; background: var(--pink); }
+  .brand-wordmark { width: 150px; }
+  .site-subtitle { font-size: 16px; letter-spacing: 0.04em; }
+  .banner-inner { grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1.2fr); }
+  .duo { height: 104px; }
+  .search-field { width: 100%; }
 }
-
+@media (max-width: 660px) {
+  .banner-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 14px 22px; }
+  .search-field { grid-column: 1 / -1; margin-top: 12px; }
+  .brand-wordmark { width: min(90%, 138px); }
+  .site-subtitle { letter-spacing: 0; }
+  .signal { top: 12px; }
+  .duo { height: 64px; margin-top: 24px; background-size: 48px; }
+  .group-note { flex-basis: 100%; }
+  .bubble-card { min-height: 54px; }
+  .pinned-group { gap: 10px; }
+  .footer-brand { font-size: 13px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .axis {
-    animation: none;
-  }
-
-  .signal-lamp {
-    transition: none;
-  }
+  .axis { animation: none; }
+  .signal-lamp { transition: none; }
 }
