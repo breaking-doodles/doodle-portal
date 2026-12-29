@@ -305,11 +305,11 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 28px;
+  gap: 24px;
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 28px 32px 56px;
+  padding: 24px 32px 44px;
 }
 
 .portal-main > * {
@@ -488,14 +488,30 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   搜尋結果區（輸入關鍵字時顯示，沿用路牌左側粉紅直線風格）
+   搜尋結果區（輸入關鍵字時顯示，沿用告示牌＋點陣紙面風格）
    -------------------------------------------------------------------------- */
 .search-results {
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr);
-  gap: 16px;
-  align-items: stretch;
+  position: relative;
+  display: block;
+  padding: 26px 24px 30px;
+  border: 5px solid var(--deep-teal, #147f83);
+  border-radius: 16px;
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--grey, #a7a9aa) 38%, transparent) 1.15px,
+    transparent 1.15px
+  );
+  background-size: 16px 16px;
+  background-position: 8px 8px;
+  box-shadow:
+    inset 0 0 0 4px var(--mist, #f6f8f7),
+    inset 0 0 0 6px var(--teal, #40c2c2),
+    4px 5px 0 var(--teal, #40c2c2);
   min-width: 0;
+}
+
+.search-results > .signpost-rail {
+  display: none;
 }
 
 .search-results-body {
@@ -510,6 +526,8 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--grey, #a7a9aa) 72%, transparent);
   min-width: 0;
 }
 
@@ -530,135 +548,284 @@ body {
 .search-empty-notice {
   margin: 0;
   padding: 16px 20px;
-  border-radius: 18px;
-  background: #ffffff;
+  border-radius: 4px;
+  background: var(--mist, #f6f8f7);
   border: 1.5px dashed var(--grey, #a7a9aa);
   font-size: 0.95rem;
   color: var(--charcoal, #414141);
 }
 
-.bubble-card.is-top-match {
-  border-color: var(--pink, #e35097);
-}
-
-.bubble-card.is-top-match::before {
-  border-top-color: var(--pink, #e35097);
-}
-
 /* --------------------------------------------------------------------------
-   多欄路牌網格（規格 v2）
-   每個網站自成一支路牌：左側粉紅直線＋底部箭頭＋虛線分隔，不做卡片底與陰影
+   多欄街頭告示牌網格（融合版：告示牌骨架＋點陣紙面與塗鴉紙條）
+   桌機兩塊並排、相反方向微傾；每個網站立於金屬立柱與斜紋底座上
    -------------------------------------------------------------------------- */
 .sites-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-  gap: 36px 40px;
-  align-items: start;
+  gap: 32px 44px;
+  align-items: stretch;
   align-content: start;
+  padding: 16px 8px 4px;
   min-width: 0;
 }
 
 .site-signpost {
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr);
-  gap: 16px;
-  align-items: stretch;
+  --tilt: -0.8deg;
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
   min-width: 0;
 }
 
-/* 路牌左側粉紅直線與底部箭頭 */
-.signpost-rail {
+.site-signpost:nth-child(even) {
+  --tilt: 0.8deg;
+}
+
+/* 牌子上方亂入小圖釘（奇數牌右上粉紅圖釘、偶數牌左上青色圖釘，避開四角螺絲） */
+.site-signpost::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 32px;
+  height: 32px;
+  z-index: 4;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.site-signpost:nth-child(odd)::after {
+  right: 28px;
+  background-image: url("../assets/board/pin-pink.svg");
+}
+
+.site-signpost:nth-child(even)::after {
+  left: 28px;
+  background-image: url("../assets/board/pin-teal.svg");
+}
+
+/* 告示牌下方金屬立柱＋固定套環＋斜紋底座（純 CSS 繪製） */
+.site-signpost > .signpost-rail {
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 6px;
+  justify-content: space-between;
+  flex: 1 0 86px;
+  width: 26px;
+  margin: -18px auto 0;
+  padding: 0;
+  border: 3px solid var(--deep-teal, #147f83);
+  background: linear-gradient(
+    90deg,
+    var(--mist, #f6f8f7) 22%,
+    var(--teal, #40c2c2) 22% 35%,
+    var(--mist, #f6f8f7) 35% 70%,
+    var(--grey, #a7a9aa) 70%
+  );
 }
 
-.rail-line {
-  flex: 1;
-  width: 3px;
-  background-color: var(--pink, #e35097);
+.site-signpost > .signpost-rail .rail-line {
+  flex: none;
+  margin-top: 26px;
+  width: 34px;
+  height: 11px;
+  border: 2px solid var(--deep-teal, #147f83);
   border-radius: 2px;
+  background: var(--mist, #f6f8f7);
+  box-shadow: inset -8px 0 var(--teal, #40c2c2);
 }
 
-.rail-arrow {
-  width: 0;
-  height: 0;
-  margin-top: -1px;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-top: 11px solid var(--pink, #e35097);
+.site-signpost > .signpost-rail .rail-arrow {
+  width: 82px;
+  height: 12px;
+  margin-top: 0;
+  margin-bottom: -3px;
+  border: 2px solid var(--deep-teal, #147f83);
+  border-radius: 6px 6px 0 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--teal, #40c2c2) 0 6px,
+    var(--mist, #f6f8f7) 6px 12px
+  );
 }
 
+/* 告示牌牌面：青色粗雙框＋淡點陣紙面＋微傾角度 */
 .site-body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-bottom: 10px;
+  padding: 26px 24px 32px;
   min-width: 0;
+  rotate: var(--tilt);
+  border: 5px solid var(--deep-teal, #147f83);
+  border-radius: 16px;
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--grey, #a7a9aa) 38%, transparent) 1.15px,
+    transparent 1.15px
+  );
+  background-size: 16px 16px;
+  background-position: 8px 8px;
+  box-shadow:
+    inset 0 0 0 4px var(--mist, #f6f8f7),
+    inset 0 0 0 6px var(--teal, #40c2c2),
+    4px 5px 0 var(--teal, #40c2c2);
+}
+
+/* 四個角落的金屬螺絲（單一偽元素繪製四角，保留 ::after 給角落紙膠帶） */
+.site-body::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  pointer-events: none;
+  z-index: 2;
+  --bolt: radial-gradient(
+    circle,
+    var(--grey, #a7a9aa) 3px,
+    var(--charcoal, #414141) 3px 4.8px,
+    transparent 5.2px
+  );
+  background:
+    var(--bolt) left top / 11px 11px no-repeat,
+    var(--bolt) right top / 11px 11px no-repeat,
+    var(--bolt) left bottom / 11px 11px no-repeat,
+    var(--bolt) right bottom / 11px 11px no-repeat;
+}
+
+/* 牌面角落亂入斜貼紙膠帶（奇數牌左上青色膠帶、偶數牌右上粉紅膠帶） */
+.site-body::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 86px;
+  height: 28px;
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.site-signpost:nth-child(odd) .site-body::after {
+  left: -16px;
+  background-image: url("../assets/board/tape-teal.svg");
+  transform: rotate(-24deg);
+}
+
+.site-signpost:nth-child(even) .site-body::after {
+  right: -16px;
+  background-image: url("../assets/board/tape-pink.svg");
+  transform: rotate(22deg);
 }
 
 .site-header-row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 10px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--grey, #a7a9aa) 72%, transparent);
   min-width: 0;
 }
 
+/* 網站標題：紙膠帶標籤＋下方手繪底線 */
 .site-title {
+  position: relative;
+  display: inline-block;
   margin: 0;
+  padding: 4px 13px 7px 11px;
   font-family: "Sarasa Mono TC", monospace;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--charcoal, #414141);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  background: color-mix(in srgb, var(--teal, #40c2c2) 14%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--charcoal, #414141) 15%, transparent);
+  border-left: 5px solid var(--teal, #40c2c2);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--charcoal, #414141) 9%, transparent);
+  transform: rotate(-1.1deg);
 }
 
-/* 單純的環境標記（例如未填正式站時的「測試站」） */
+.site-signpost:nth-child(even) .site-title {
+  background: color-mix(in srgb, var(--pink, #e35097) 11%, #ffffff);
+  border-left-color: var(--pink, #e35097);
+  transform: rotate(0.9deg);
+}
+
+.site-title::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 4px;
+  bottom: -4px;
+  height: 9px;
+  background-image: url("../assets/board/underline-pink.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.site-signpost:nth-child(even) .site-title::after {
+  background-image: url("../assets/board/underline-teal.svg");
+}
+
+/* 「測試站」環境標記：手蓋虛線橡皮印章 */
 .site-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: 1.5px solid color-mix(in srgb, var(--pink, #e35097) 55%, transparent);
-  background: color-mix(in srgb, var(--pink, #e35097) 10%, transparent);
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1.5px dashed var(--pink, #e35097);
+  background: color-mix(in srgb, var(--pink, #e35097) 8%, #ffffff);
   font-family: "Sarasa Mono TC", monospace;
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--pink, #e35097);
+  letter-spacing: 0.06em;
   white-space: nowrap;
+  transform: rotate(-2.5deg);
 }
 
+/* 彈性留白，將連線狀態推向右側對齊 */
 .site-rule {
   flex: 1;
-  min-width: 24px;
-  height: 1px;
-  background: repeating-linear-gradient(
-    to right,
-    var(--grey, #a7a9aa) 0 6px,
-    transparent 6px 12px
-  );
+  min-width: 4px;
+  height: 0;
 }
 
-/* 單一網站的連線小燈 */
+/* 單一網站的連線小燈（俐落紙籤風格） */
 .site-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--mist, #f6f8f7);
+  border: 1.5px solid color-mix(in srgb, var(--teal, #40c2c2) 52%, transparent);
   font-family: "Sarasa Mono TC", monospace;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--deep-teal, #147f83);
   white-space: nowrap;
 }
 
 .site-status[data-state="offline"] {
   color: var(--pink, #e35097);
+  border-color: color-mix(in srgb, var(--pink, #e35097) 58%, transparent);
 }
 
 .site-status[data-state="checking"] {
   color: color-mix(in srgb, var(--charcoal, #414141) 70%, transparent);
+  border-color: color-mix(in srgb, var(--grey, #a7a9aa) 60%, transparent);
 }
 
 /* 測試站 / 正式站切換開關（僅在 baseProduction 有值時顯示） */
@@ -666,7 +833,7 @@ body {
   display: inline-flex;
   align-items: center;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: #ffffff;
   border: 1.5px solid var(--teal, #40c2c2);
   flex-shrink: 0;
@@ -677,7 +844,7 @@ body {
   border: 0;
   background: transparent;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 3px;
   font-family: "Sarasa Mono TC", monospace;
   font-weight: 700;
   font-size: 0.78rem;
@@ -692,18 +859,25 @@ body {
 }
 
 .site-note {
-  margin: -6px 0 0;
-  font-size: 0.9rem;
-  color: color-mix(in srgb, var(--charcoal, #414141) 76%, var(--mist, #f6f8f7));
+  position: relative;
+  z-index: 1;
+  margin: -4px 0 0;
+  padding-left: 2px;
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--charcoal, #414141) 80%, var(--mist, #f6f8f7));
 }
 
 /* --------------------------------------------------------------------------
-   對話框形狀按鈕列（一律單欄，依 p7 輔助圖形：圓角框 + 左下小尾巴）
+   貼在告示牌上的紙條連結按鈕（一律單欄排列）
+   上緣小紙膠帶＋交錯微傾斜＋右下折角；需密碼項目改淡粉紅紙條＋粉紅左色條
    -------------------------------------------------------------------------- */
 .links-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 15px;
+  padding-top: 4px;
   min-width: 0;
 }
 
@@ -715,47 +889,106 @@ body {
   gap: 8px;
   min-width: 0;
   min-height: 54px;
-  padding: 6px 10px 6px 20px;
-  background: #ffffff;
-  border: var(--bubble-border, 2px) solid color-mix(in srgb, var(--teal, #40c2c2) 55%, var(--grey, #a7a9aa));
-  border-radius: var(--radius-bubble, 999px);
-  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+  padding: 6px 12px 6px 15px;
+  background: color-mix(in srgb, var(--teal, #40c2c2) 9%, #ffffff);
+  border: 1.5px solid color-mix(in srgb, var(--charcoal, #414141) 22%, transparent);
+  border-left: 5px solid var(--teal, #40c2c2);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--charcoal, #414141) 10%, transparent);
+  transform: rotate(-0.45deg);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
 }
 
-/* 對話框左下角小尾巴（避開半圓角端點，位置對齊 bubble.svg） */
-.bubble-card::before,
+/* 交錯淡淡紙張底色與細微角度，像手工貼上去的紙條 */
+.bubble-card:nth-child(even) {
+  background: var(--mist, #f6f8f7);
+  transform: rotate(0.4deg);
+}
+
+.bubble-card:nth-child(3n) {
+  transform: rotate(-0.3deg);
+}
+
+/* 需要密碼的管理後台紙條：淡粉紅紙條＋粉紅左色條 */
+.bubble-card:has(.lock-badge) {
+  background: color-mix(in srgb, var(--pink, #e35097) 8%, #ffffff);
+  border-left-color: var(--pink, #e35097);
+}
+
+.bubble-card.is-top-match {
+  border-color: var(--pink, #e35097);
+  border-left-color: var(--pink, #e35097);
+}
+
+/* 上緣半透明小膠帶（交錯位置與角度） */
+.bubble-card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 20px;
+  width: 38px;
+  height: 11px;
+  pointer-events: none;
+  border-left: 1.5px dotted color-mix(in srgb, var(--deep-teal, #147f83) 48%, transparent);
+  border-right: 1.5px dotted color-mix(in srgb, var(--deep-teal, #147f83) 48%, transparent);
+  background: color-mix(in srgb, var(--teal, #40c2c2) 32%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 60%, transparent);
+  transform: rotate(-3.2deg);
+}
+
+.bubble-card:nth-child(2n)::before {
+  left: 42px;
+  width: 34px;
+  background: color-mix(in srgb, var(--pink, #e35097) 24%, transparent);
+  border-left-color: color-mix(in srgb, var(--pink, #e35097) 48%, transparent);
+  border-right-color: color-mix(in srgb, var(--pink, #e35097) 48%, transparent);
+  transform: rotate(2.8deg);
+}
+
+.bubble-card:nth-child(3n)::before {
+  left: 14px;
+  width: 44px;
+  background: color-mix(in srgb, var(--grey, #a7a9aa) 34%, transparent);
+  border-left-color: color-mix(in srgb, var(--charcoal, #414141) 32%, transparent);
+  border-right-color: color-mix(in srgb, var(--charcoal, #414141) 32%, transparent);
+  transform: rotate(-1.8deg);
+}
+
+/* 右下角小紙角折痕 */
 .bubble-card::after {
   content: "";
   position: absolute;
-  left: 28px;
+  right: -1.5px;
+  bottom: -1.5px;
   width: 0;
   height: 0;
   pointer-events: none;
-}
-
-.bubble-card::before {
-  bottom: -9px;
-  border-top: 9px solid color-mix(in srgb, var(--teal, #40c2c2) 55%, var(--grey, #a7a9aa));
-  border-right: 11px solid transparent;
-  transition: border-top-color 160ms ease;
-}
-
-.bubble-card::after {
-  bottom: -6px;
-  left: 30px;
-  border-top: 7px solid #ffffff;
-  border-right: 9px solid transparent;
+  border-style: solid;
+  border-width: 0 0 10px 10px;
+  border-color:
+    transparent
+    transparent
+    #ffffff
+    color-mix(in srgb, var(--charcoal, #414141) 18%, var(--mist, #f6f8f7));
 }
 
 .bubble-card:hover,
 .bubble-card:focus-within {
   border-color: var(--teal, #40c2c2);
-  transform: translateY(-1px);
+  border-left-color: var(--teal, #40c2c2);
+  transform: translate(-1px, -2px) rotate(0deg);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--teal, #40c2c2) 30%, transparent);
 }
 
-.bubble-card:hover::before,
-.bubble-card:focus-within::before {
-  border-top-color: var(--teal, #40c2c2);
+.bubble-card:has(.lock-badge):hover,
+.bubble-card:has(.lock-badge):focus-within {
+  border-color: var(--pink, #e35097);
+  border-left-color: var(--pink, #e35097);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--pink, #e35097) 26%, transparent);
 }
 
 /* 主要點擊連結（佔滿左側空間） */
@@ -770,8 +1003,16 @@ body {
   text-decoration: none;
   font-family: "Sarasa Mono TC", monospace;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.98rem;
   line-height: 1.35;
+}
+
+.bubble-link:hover .bubble-link-label {
+  color: var(--deep-teal, #147f83);
+}
+
+.bubble-card:has(.lock-badge) .bubble-link:hover .bubble-link-label {
+  color: var(--pink, #e35097);
 }
 
 .bubble-link-label {
@@ -807,34 +1048,41 @@ body {
   justify-content: center;
   gap: 5px;
   min-width: 40px;
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 10px;
-  border-radius: 999px;
-  border: 1.5px solid color-mix(in srgb, var(--grey, #a7a9aa) 45%, transparent);
-  background: var(--mist, #f6f8f7);
+  border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--charcoal, #414141) 26%, transparent);
+  background: #ffffff;
   color: var(--charcoal, #414141);
   font-family: "Sarasa Mono TC", monospace;
   font-weight: 700;
   font-size: 0.78rem;
+  box-shadow: 1.5px 1.5px 0 color-mix(in srgb, var(--charcoal, #414141) 10%, transparent);
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
 }
 
 .action-btn:hover {
   border-color: var(--deep-teal, #147f83);
   color: var(--deep-teal, #147f83);
-  background: #ffffff;
+  background: color-mix(in srgb, var(--teal, #40c2c2) 8%, #ffffff);
+  transform: translateY(-1px);
 }
 
 .action-btn.is-copied {
   border-color: var(--teal, #40c2c2);
   background: var(--teal, #40c2c2);
   color: #ffffff;
+  box-shadow: 1.5px 1.5px 0 color-mix(in srgb, var(--deep-teal, #147f83) 45%, transparent);
 }
 
 .action-btn.pin-btn {
   padding: 0;
-  width: 40px;
+  width: 38px;
 }
 
 .action-btn.pin-btn[aria-pressed="true"] {
@@ -1130,26 +1378,108 @@ body {
     display: none;
   }
 
-  .site-signpost,
+  .sites-grid {
+    gap: 26px;
+    padding: 12px 4px 2px;
+  }
+
+  /* 手機版：牌子上下排列，微幅收斂傾角並縮短立柱，確保 390px 無橫向溢出 */
+  .site-signpost {
+    --tilt: -0.5deg;
+  }
+
+  .site-signpost:nth-child(even) {
+    --tilt: 0.5deg;
+  }
+
+  .site-signpost::after {
+    top: -8px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .site-signpost:nth-child(odd)::after {
+    right: 22px;
+  }
+
+  .site-signpost:nth-child(even)::after {
+    left: 22px;
+  }
+
+  .site-signpost > .signpost-rail {
+    flex: 0 0 56px;
+    width: 22px;
+    margin-top: -14px;
+  }
+
+  .site-signpost > .signpost-rail .rail-line {
+    margin-top: 20px;
+    width: 30px;
+    height: 9px;
+  }
+
+  .site-signpost > .signpost-rail .rail-arrow {
+    width: 72px;
+    height: 10px;
+  }
+
+  .site-body {
+    padding: 22px 16px 26px;
+  }
+
+  .site-body::after {
+    top: -10px;
+    width: 68px;
+    height: 22px;
+  }
+
+  .site-signpost:nth-child(odd) .site-body::after {
+    left: -6px;
+    transform: rotate(-20deg);
+  }
+
+  .site-signpost:nth-child(even) .site-body::after {
+    right: -6px;
+    transform: rotate(20deg);
+  }
+
   .search-results {
-    grid-template-columns: 12px minmax(0, 1fr);
-    gap: 12px;
+    padding: 20px 16px 24px;
+  }
+
+  .site-header-row {
+    gap: 6px 8px;
+    padding-bottom: 10px;
   }
 
   .site-title {
     font-size: 1.12rem;
+    padding: 3px 11px 6px 10px;
+  }
+
+  .site-status {
+    padding: 2px 8px;
+    font-size: 0.76rem;
+  }
+
+  .links-grid {
+    gap: 14px;
   }
 
   .bubble-card {
-    padding: 6px 8px 6px 16px;
+    padding: 6px 10px 6px 13px;
   }
 
   .bubble-card::before {
-    left: 24px;
+    top: -6px;
+    left: 16px;
+    width: 32px;
+    height: 10px;
   }
 
-  .bubble-card::after {
-    left: 26px;
+  .bubble-card:nth-child(2n)::before {
+    left: 32px;
+    width: 30px;
   }
 
   .bubble-link {
