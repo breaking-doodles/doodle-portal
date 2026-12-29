@@ -5,7 +5,6 @@
  */
 import { gate as config } from "./gate-config.js";
 import { checkPassword, isRemembered, remember, forget } from "./gate-core.js";
-import { sites, getSiteBase, buildLinkUrl } from "./links.js";
 
 const root = document.documentElement;
 const gateEl = document.getElementById("gate");
@@ -33,23 +32,7 @@ function addLockButton() {
   footer.append(btn);
 }
 
-/** 免密碼的連結（例如公播大螢幕）：網址一樣從 links.js 讀，不寫死在 HTML。 */
-function fillPublicLinks() {
-  for (const a of document.querySelectorAll("#gate [data-link]")) {
-    const [siteId, linkId] = a.dataset.link.split("/");
-    const site = sites.find((s) => s.id === siteId);
-    const link = site?.links.find((l) => l.id === linkId);
-    if (!site || !link) {
-      a.closest(".secondary")?.previousElementSibling?.remove();
-      a.remove();
-      continue;
-    }
-    a.href = link.url || buildLinkUrl(getSiteBase(site, site.defaultEnv || "test"), link.path);
-  }
-}
-
 function showGate() {
-  fillPublicLinks();
   const form = document.getElementById("gate-form");
   const input = document.getElementById("gate-password");
   const toggle = document.getElementById("gate-toggle");

@@ -31,6 +31,25 @@ html:not(.gate-locked) #gate { display: none; }
 }
 .gate-lock-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 
+/* 「忘記密碼」說明框：佔原本「或／開啟大螢幕公播」的高度，讓卡片和另外兩站一樣大 */
+#gate .gate-help {
+  min-height: calc(13px * 1.5 + 16px + 46px);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 16px;
+  border: 1.5px dashed var(--rule);
+  border-radius: 10px;
+  color: var(--gate-muted);
+  font-size: 14px;
+  text-align: center;
+}
+#gate .gate-help strong {
+  color: var(--ink);
+  font: 700 15px var(--heading-font);
+}
+
 /* ---- 以下沿用塗鴉牆登入頁 ---- */
 .brand-defs {
   position: absolute;
