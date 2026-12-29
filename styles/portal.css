@@ -24,6 +24,11 @@ body {
   overflow-x: clip;
 }
 
+:root {
+  /* 內容寬度和登入卡片一樣（960px），登入前後版面不會突然變大 */
+  --page-width: 960px;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -163,10 +168,11 @@ body {
   z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  /* 連線狀態放在標題旁，不疊到右邊的跑步小人 */
+  justify-content: flex-start;
+  gap: 28px;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 24px 32px;
   min-width: 0;
@@ -301,7 +307,7 @@ body {
   align-content: start;
   gap: 28px;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 28px 32px 56px;
 }
@@ -871,7 +877,7 @@ body {
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--page-width);
   margin: 0 auto;
   min-width: 0;
 }
