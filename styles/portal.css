@@ -128,7 +128,6 @@ body {
   align-self: end;
   position: relative;
   height: 128px;
-  background: url("../assets/starburst-rough.webp") 50% 62% / 81px no-repeat;
 }
 .duo img { position: absolute; bottom: -2px; height: auto; }
 .duo img:first-child { width: 34%; right: 53%; transform: rotate(6deg); }
@@ -779,7 +778,7 @@ body {
   .brand-wordmark { width: min(90%, 138px); }
   .site-subtitle { letter-spacing: 0; }
   .signal { top: 12px; }
-  .duo { height: 64px; margin-top: 24px; background-size: 48px; }
+  .duo { height: 64px; margin-top: 24px; }
   .group-note { flex-basis: 100%; }
   .bubble-card { min-height: 54px; }
   .pinned-group { gap: 10px; }
