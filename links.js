@@ -121,10 +121,17 @@ export const sites = [
         tags: ["桌牌", "QR", "列印", "A4"],
       },
       {
+        id: "qr-maker",
+        name: "QR Code 產生器",
+        url: "https://breaking-doodles.github.io/qr-maker/",
+        order: 4,
+        tags: ["QR", "掃碼", "Logo", "吉祥物"],
+      },
+      {
         id: "doodle-collage",
         name: "塗鴉大拼貼",
         url: "https://breaking-doodles.github.io/doodle-collage/",
-        order: 4,
+        order: 5,
         tags: ["拼貼", "海報", "ZIP", "成果"],
       },
     ],
