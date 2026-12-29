@@ -168,6 +168,7 @@ export const sites = [
         url: "https://www.instagram.com/nyustdmd/",
         order: 1,
         tags: ["IG", "社群", "限動"],
+        qr: true,
       },
       {
         id: "facebook",
@@ -175,6 +176,7 @@ export const sites = [
         url: "https://www.facebook.com/NYUSTDMD",
         order: 2,
         tags: ["FB", "社群", "粉專"],
+        qr: true,
       },
     ],
   },

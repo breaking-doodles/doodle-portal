@@ -680,7 +680,30 @@ body {
   display: block;
   width: 220px;
   height: 220px;
-  image-rendering: pixelated;
+}
+
+/* 開關：圓點用背景畫，各瀏覽器都支援 */
+.qr-logo-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font: 700 0.95rem var(--heading-font);
+  color: var(--charcoal);
+  cursor: pointer;
+}
+.qr-logo-toggle input {
+  appearance: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ffffff 10px, transparent 10.5px) -10px 50% / 48px 28px no-repeat #78908f;
+  cursor: pointer;
+}
+.qr-logo-toggle input:checked {
+  background-color: var(--teal-ink);
+  background-position-x: 10px;
 }
 
 .qr-url-text {

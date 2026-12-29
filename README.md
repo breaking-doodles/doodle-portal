@@ -52,7 +52,7 @@ http://localhost:4173/?search=1
   - `order`：排序順序（數字小在前）。
   - `tags`：搜尋用關鍵字陣列（例如 `["投影", "大屏"]`）。
   - `defaultPinned: true`：預設顯示在「常用」列（使用者點星號變更後會改存於本機 `localStorage`）。
-  - `qr: true`：顯示 QR Code 按鈕。
+  - `qr: true`：顯示 QR Code 按鈕，給要讓觀眾用手機掃的頁面用。彈窗裡可以開關「中間放 Logo」，每個連結分開記在這台裝置。
   - `locked: true`：顯示需要密碼鎖圖示。
 
 ## 執行測試
