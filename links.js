@@ -152,10 +152,17 @@ export const sites = [
         tags: ["投影", "測試", "切邊"],
       },
       {
+        id: "standby",
+        name: "大螢幕待機頁",
+        url: "https://breaking-doodles.github.io/projector-test/standby.html",
+        order: 2,
+        tags: ["待機", "倒數", "整理中", "斷網", "公播"],
+      },
+      {
         id: "mascot-photo",
         name: "吉祥物合照",
         url: "https://breaking-doodles.github.io/mascot-photo/",
-        order: 2,
+        order: 3,
         tags: ["合照", "手機", "觀眾"],
         qr: true,
       },
