@@ -6,7 +6,7 @@
 - **不直接改 `main`**：先開分支；平行開發用 worktree（放在 `.worktrees/`，已被忽略）。通過 `npm test` 再合併。
 - 純靜態網站：HTML + CSS + 原生 JavaScript，**不需要建置步驟、不加框架、不載入外部 CDN 或外部字體**。全程 0 元。
 - 視覺依 `docs/SPEC.md`，原始規範在 `../參考資料/視覺規範.pdf`，逐頁圖片在 `../參考資料/視覺規範-頁面/`。
-- 設計輔助 skill：`../參考資料/skills/ui-ux-pro-max/SKILL.md`。
+- 設計輔助 skill：`../參考資料/skills/ui-ux-pro-max/SKILL.md`。只在負責人的電腦上，找不到時到 [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 下載；沒有也能開發，改看 `../doodle-brand/美術規範.md`。
 - 網址只改 `links.js` 一個地方。**不要把任何密碼、金鑰放進這個倉庫**（不要讀 `../sources-keys.json`）。
 - 分工：Claude 規劃、審查與合併；agy 寫頁面程式；codex 負責美術素材。各自只改 `docs/SPEC.md` 裡分配給自己的檔案。
 - 組織團隊 `idea` 對這個倉庫有 **Maintain** 權限，可以直接推送，所以更要遵守：先開分支，再發 Pull Request，通過檢查才合併到 `main`。合併到 `main` 會直接更新線上。
