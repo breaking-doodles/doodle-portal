@@ -40,6 +40,7 @@ FACES = [
 ]
 
 
+# 可以用第一個參數指定原始字檔資料夾。沒指定才往上找。
 def find_source_dir() -> Path:
     if len(sys.argv) > 1:
         return Path(sys.argv[1])
@@ -64,11 +65,13 @@ def to_ranges(codepoints):
     return ", ".join(out)
 
 
+# 會先刪掉輸出目錄裡所有的 woff2 字檔，再重建字檔、樣式和測試用字表。
 def main():
     src = find_source_dir()
     text = BASE_CHARS + "".join(
         (ROOT / f).read_text(encoding="utf-8") for f in TEXT_FILES if (ROOT / f).exists()
     )
+    # 略過換行和縮排用的定位字元，但保留半形與全形空格。
     wanted = {ord(c) for c in text if not c.isspace() or c in " 　"}
 
     out_dir = ROOT / "fonts"
@@ -83,6 +86,7 @@ def main():
             (f, f"{rare_prefix}-r{f.stem.rsplit('-', 1)[1]}.woff2")
             for f in sorted((src / "rare").glob(f"{rare_prefix}-*.woff2"))
         ]
+        # 同一字型和粗細先用主檔，再從分檔補缺字。換粗細時要重新計算。
         face_done = set()
         for src_path, out_name in sources:
             font = TTFont(src_path)
@@ -109,6 +113,7 @@ def main():
                 f"  unicode-range: {to_ranges(keep)};\n}}"
             )
             print(f"{out_name:32} {len(keep):5} 字  {size/1024:7.1f} KB")
+        # 字表合併所有字型的結果。字表裡有的字，不一定每種粗細都有。
         covered |= face_done
 
     (ROOT / "styles" / "fonts.css").write_text("\n".join(css) + "\n", encoding="utf-8")

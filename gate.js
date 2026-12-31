@@ -9,6 +9,7 @@ import { checkPassword, isRemembered, remember, forget } from "./gate-core.js";
 const root = document.documentElement;
 const gateEl = document.getElementById("gate");
 
+// 解鎖會拿掉密碼畫面和專用圖案。要再顯示就得重新載入頁面。
 function unlock() {
   root.classList.remove("gate-locked");
   gateEl?.remove();
@@ -26,6 +27,7 @@ function addLockButton() {
   btn.className = "gate-lock-btn";
   btn.textContent = "鎖定這台裝置";
   btn.addEventListener("click", () => {
+    // 先清掉記錄，重新載入時才不會自動解鎖。
     forget();
     location.reload();
   });

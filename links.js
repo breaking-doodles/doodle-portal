@@ -1,6 +1,7 @@
 /**
  * 亂入中 Breaking Doodles 展覽入口網站 — 網址與功能設定檔
  * 之後若要新增、修改網址，或填入統計儀表板正式站網址，只需要改這個檔案。
+ * portal.js 依清單建立畫面，portal-core.js 用同一個清單做搜尋與排序。
  */
 
 /** 功能開關設定：總連結數達到 searchFrom（預設 12）才顯示搜尋列與常用列 */
@@ -10,9 +11,11 @@ export const features = {
 
 /**
  * 網站與連結清單
+ * 常用和 QR Logo 設定都用網站與連結的 id 作為鍵值。改名時保留 id，才找得到原本的設定。
  * 網站選填欄位：note, category, order, baseProduction, defaultEnv, badge
  * 連結選填欄位：path 或 url（二選一）, order, tags, defaultPinned, qr, locked
  */
+// locked 只顯示鎖頭，密碼由各網站自己檢查。
 export const sites = [
   {
     id: "doodle",

@@ -19,7 +19,9 @@ if (passwords.length === 0 || passwords.some((p) => p.length < 6)) {
 }
 
 const iterations = 200000;
+// 每次都重新產生鹽值，所以就算密碼相同，裝置記住的舊雜湊值也會失效。
 const salt = randomBytes(16).toString("hex");
+// 這裡的 32 個位元組對應 gate-core.js 裡的 256 位元，兩邊的算法要一致。
 const hashes = passwords.map((p) =>
   pbkdf2Sync(p, Buffer.from(salt, "hex"), iterations, 32, "sha256").toString("hex"),
 );

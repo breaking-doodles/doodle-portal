@@ -1,3 +1,4 @@
+// 用範例網站測試 links.js 的網址組合，以及 portal-core.js 的搜尋、排序、常用和 QR Code 排版。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { resolveLinkUrl } from "../links.js";
@@ -18,6 +19,7 @@ import {
   filterLinks,
 } from "../portal-core.js";
 
+// 刻意把 order 較大的網站放前面，才能看出排序有沒有生效。
 const sampleSites = [
   {
     id: "beta",
@@ -205,6 +207,7 @@ test("qrLogoLayout：底板不超過 QR 本體 22%，Logo 維持原比例", asyn
   for (const count of [25, 29, 41]) {
     const { width, height, padding } = qrLogoLayout(count, 16);
     assert.ok(width <= count * 16 * 0.22);
+    // 寬高各扣掉兩側留白，再比對 Logo 比例。容許極小的浮點誤差。
     assert.ok(Math.abs((width - 2 * padding) / (height - 2 * padding) - 284 / 273) < 1e-9);
   }
 });

@@ -1,3 +1,4 @@
+// 對照 tools/subset-fonts.py 產生的字表和 styles/fonts.css，檢查頁面用字與密碼圓點。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
@@ -11,6 +12,7 @@ test("頁面上的中文字都在字檔裡（沒過就跑 python tools/subset-fo
   const missing = new Set();
   for (const f of files) {
     if (!existsSync(new URL(f, root))) continue;
+    // 這裡逐字掃描原始檔，註解裡的中文字也會算進去。
     for (const ch of read(f)) {
       // 只檢查中日韓文字與全形標點，略過表情符號
       const cp = ch.codePointAt(0);

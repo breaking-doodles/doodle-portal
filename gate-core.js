@@ -1,5 +1,6 @@
 /**
  * 密碼畫面的核心邏輯（不碰畫面，方便測試）。
+ * gate.js 用這裡的函式檢查 gate-config.js 裡的設定。
  *
  * 注意：這是放在 GitHub Pages 的靜態網站，密碼只能擋住「打開網頁的路人」。
  * 倉庫是公開的，懂技術的人還是能在原始碼裡看到網址；真正的保護是各後台自己的密碼。
@@ -10,6 +11,7 @@ const STORAGE_KEY = "doodle-portal:unlock";
 /** 把密碼用 PBKDF2-SHA256 算成 16 進位字串（瀏覽器和 Node 20 都能用）。 */
 export async function derive(password, saltHex, iterations) {
   const enc = new TextEncoder();
+  // 設定檔用兩個 16 進位數字表示一個位元組，這裡先還原成位元組。
   const salt = Uint8Array.from(saltHex.match(/../g).map((h) => parseInt(h, 16)));
   const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, key, 256);
@@ -18,6 +20,7 @@ export async function derive(password, saltHex, iterations) {
 
 /** 設定裡的雜湊值清單（支援多組密碼）。 */
 function hashesOf(config) {
+  // 設定檔只有單一 hash 時，也整理成陣列。
   return config.hashes || (config.hash ? [config.hash] : []);
 }
 

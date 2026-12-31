@@ -1,3 +1,4 @@
+// 檢查 gate-config.js 的格式、gate-core.js 的驗證與記憶期限，以及 index.html 的初始鎖定狀態。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pbkdf2Sync } from "node:crypto";
@@ -15,6 +16,7 @@ function memoryStorage() {
   };
 }
 
+// 固定測試用的鹽值和次數，用 Node 算出預期結果，和瀏覽器的算法比對。
 const sample = { salt: "00112233445566778899aabbccddeeff", iterations: 1000, rememberDays: 30 };
 const h = (pw) => pbkdf2Sync(pw, Buffer.from(sample.salt, "hex"), 1000, 32, "sha256").toString("hex");
 sample.hashes = [h("correct-horse"), h("second-pass")];
@@ -45,6 +47,7 @@ test("舊格式（單一 hash）也能用", async () => {
 
 test("記住 30 天；過期、該組密碼被拿掉、或按鎖定就失效", () => {
   const storage = memoryStorage();
+  // 直接傳入模擬時間。一天有 86,400,000 毫秒，寫成科學記號就是 864e5。
   const now = Date.UTC(2027, 0, 1);
   assert.equal(isRemembered(sample, storage, now), false);
   remember(sample, sample.hashes[1], storage, now);
