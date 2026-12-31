@@ -49,6 +49,14 @@ export const sites = [
         tags: ["後台", "管理", "審核"],
         locked: true,
       },
+      {
+        // 打開後頁面會顯示統計的連線狀態。
+        id: "stats-check",
+        name: "統計檢查",
+        path: "/?stats-check",
+        order: 4,
+        tags: ["統計", "檢查", "測試", "排錯"],
+      },
     ],
   },
   {

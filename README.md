@@ -17,7 +17,7 @@ npm start
 
 ### 預覽搜尋與常用列
 
-連結數滿 `features.searchFrom`（預設 12）時，會顯示搜尋列與常用列。目前有 16 個連結，所以會顯示。未滿時想測試，可在網址加上 `?search=1`：
+連結數滿 `features.searchFrom`（預設 12）時，會顯示搜尋列與常用列。目前有 21 個連結，所以會顯示。未滿時想測試，可在網址加上 `?search=1`：
 
 ```text
 http://localhost:4173/?search=1
