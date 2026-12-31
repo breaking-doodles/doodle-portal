@@ -1,6 +1,7 @@
 /**
  * 亂入中入口網站 — 純邏輯核心模組
  * 集中管理排序、搜尋門檻、環境標示、搜尋比對與常用釘選等純函式，方便單元測試。
+ * portal.js 把 links.js 的清單傳進來，再用回傳值更新畫面。
  */
 
 import { resolveLinkUrl } from "./links.js";
@@ -176,6 +177,7 @@ export function resolvePinnedKeys(siteList, storedKeys) {
   const allEntries = flattenLinks(siteList);
   const validKeySet = new Set(allEntries.map((entry) => entry.key));
 
+  // 空陣列表示使用者已清空常用，不能再放回預設項目。
   if (Array.isArray(storedKeys)) {
     const seen = new Set();
     const cleaned = [];
@@ -219,6 +221,7 @@ const LOGO_RATIO = 284 / 273;
  */
 export function qrLogoLayout(count, unit) {
   const width = Math.floor(count * unit * 0.22);
+  // 左右各留 Logo 高度的 1/4，合起來就是算式裡的 0.5。
   const logoHeight = width / (LOGO_RATIO + 0.5);
   const padding = logoHeight / 4;
   return { width, height: logoHeight + 2 * padding, padding };

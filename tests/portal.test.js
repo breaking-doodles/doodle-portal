@@ -1,3 +1,4 @@
+// 檢查 links.js 的實際設定，並直接讀取 index.html、樣式和入口程式，核對資源路徑與版面規則。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -29,6 +30,7 @@ test("links.js：features 與網站、連結擴充欄位格式正確且網址皆
   assert.ok(Array.isArray(sites) && sites.length > 0, "sites 不可為空");
 
   const siteIds = new Set();
+  // 所有網站共用這份清單，分到不同網站的連結也不能用相同的 id。
   const linkIds = new Set();
 
   for (const site of sites) {
@@ -122,6 +124,7 @@ test("links.js：features 與網站、連結擴充欄位格式正確且網址皆
 test("index.html：引用的程式與字型檔案皆存在，且無外部 http(s) 資源", () => {
   const html = readFileSync(resolve(rootDir, "index.html"), "utf8");
 
+  // 直接比對原始文字，註解裡符合格式的範例也會被當成引用。
   const attrMatches = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(attrMatches.length > 0, "index.html 應有引用的資源");
 
@@ -189,6 +192,7 @@ test("portal.js 與 portal-core.js：無外部資源、無寫死 site.id === sta
     ["portal.js", portalJs],
     ["portal-core.js", coreJs],
   ]) {
+    // 建立 SVG 元素時要指定命名空間。這個網址是識別名稱，不會發出網路請求。
     const urls = source.match(/https?:\/\/[^\s"'`)]+/gi) ?? [];
     for (const url of urls) {
       assert.equal(

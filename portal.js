@@ -1,3 +1,4 @@
+// 入口網站的畫面與操作。依 links.js 和 portal-core.js 的結果更新 index.html，並用 qrcode.js 畫出 QR Code。
 import { features, sites, getSiteBase, resolveLinkUrl } from "./links.js";
 import {
   sortByOrder,
@@ -47,6 +48,7 @@ const qrCloseBtn = document.getElementById("qr-close-btn");
 const siteEnvState = new Map(
   orderedSites.map((site) => [site.id, getInitialSiteEnv(site)])
 );
+// 只檢查有根網址的網站。像社群這一組只有個別連結，就不列入總狀態。
 const siteStatusState = new Map(
   orderedSites
     .filter((site) => Boolean(site.base || site.baseProduction))
@@ -118,6 +120,7 @@ async function copyText(text) {
     }
   }
 
+  // 備援方式要先選取文字。把文字框放進頁面再設成透明，仍能選取。
   const textarea = document.createElement("textarea");
   textarea.value = text;
   textarea.setAttribute("readonly", "");
@@ -150,6 +153,7 @@ function showCopyFeedback(btn, label) {
   textEl.textContent = "已複製";
   announce(`已複製「${label}」網址`);
 
+  // 連按時先取消上一次的計時，從最後一次複製開始算。
   window.clearTimeout(Number(btn.dataset.copyTimer || 0));
   const timer = window.setTimeout(() => {
     btn.classList.remove("is-copied");
@@ -253,6 +257,7 @@ function drawQr() {
   qr.make();
 
   const count = qr.getModuleCount();
+  // 每格 16 像素，四邊各留 4 格空白。畫面上的大小由 portal.css 設定。
   const unit = 16;
   const margin = 4;
   const size = (count + margin * 2) * unit;
@@ -462,6 +467,7 @@ function renderPinnedBar() {
 
   pinnedListEl.innerHTML = "";
 
+  // 常用只記住鍵值。切換環境後，要用目前的環境重新取得網址和名稱。
   const entriesByKey = new Map(
     flattenLinks(orderedSites, siteEnvState).map((entry) => [entry.key, entry])
   );
@@ -654,6 +660,7 @@ function renderSites() {
   }
 }
 
+// 搜尋結果要在常用列之後更新，才能在搜尋時把常用列收起來。
 function renderAll() {
   renderPinnedBar();
   renderSites();
@@ -682,6 +689,7 @@ function statusTextForState(state) {
   return "檢查中…";
 }
 
+// 只更新各站和整體的連線狀態，保留正在操作的連結和按鈕。
 function updateStatusDom() {
   for (const site of orderedSites) {
     if (!siteStatusState.has(site.id)) continue;
@@ -723,6 +731,7 @@ async function probeUrl(url) {
   const timeoutId = window.setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
 
   try {
+    // 對別的網站用 no-cors 時讀不到回應的狀態碼。即使是 404，也可能顯示「連得到」。
     await fetch(url, {
       mode: "no-cors",
       cache: "no-store",
@@ -736,6 +745,7 @@ async function probeUrl(url) {
   }
 }
 
+// 同時檢查各站的根網址，哪一站先有結果就先更新那一站。
 async function checkAllSites() {
   if (document.hidden) return;
 
@@ -803,6 +813,7 @@ function initSearchControls() {
     if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
     if (qrDialog?.open) return;
 
+    // 輸入文字時也可能要打 /，這時不要把焦點移到搜尋列。
     const active = document.activeElement;
     const isTyping =
       active &&

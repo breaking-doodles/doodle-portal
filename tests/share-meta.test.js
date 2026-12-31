@@ -1,9 +1,11 @@
+// 核對 index.html 的分享資訊和本機預覽圖 assets/share.png，全程不用下載圖片。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 const PNG_SIGNATURE = Buffer.from("89504e470d0a1a0a", "hex");
 
+// 把 name 或 property 轉成小寫當索引。只讀雙引號包住的屬性，同名時保留最後一筆。
 function readMeta(html) {
   const tags = new Map();
   for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
@@ -49,6 +51,7 @@ test("assets/share.png：本機預覽圖存在且為 1200x630 PNG", () => {
   assert.ok(bytes.length >= 24, "assets/share.png 檔案過小，不是有效的 PNG");
   assert.ok(bytes.subarray(0, 8).equals(PNG_SIGNATURE), "assets/share.png 不是有效的 PNG 檔案");
   assert.equal(bytes.subarray(12, 16).toString("ascii"), "IHDR", "assets/share.png 缺少 PNG IHDR 區塊");
+  // 從檔頭往後跳過 16 個位元組，就能讀到 IHDR 的寬和高。兩者各占 4 個位元組，高位在前。
   assert.equal(bytes.readUInt32BE(16), 1200, "assets/share.png 寬度必須為 1200");
   assert.equal(bytes.readUInt32BE(20), 630, "assets/share.png 高度必須為 630");
 });
