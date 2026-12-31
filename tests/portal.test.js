@@ -213,3 +213,22 @@ test("portal.js 與 portal-core.js：無外部資源、無寫死 site.id === sta
     "portal.js 應移除滿 4 個自動雙欄（is-two-col）的判斷"
   );
 });
+
+test("頁尾乖乖彩蛋：圖檔、無障礙屬性、收起互動與點按範圍齊全", () => {
+  const html = readFileSync(resolve(rootDir, "index.html"), "utf8");
+  const portalCss = readFileSync(resolve(rootDir, "styles/portal.css"), "utf8");
+  const portalJs = readFileSync(resolve(rootDir, "portal.js"), "utf8");
+
+  assert.ok(existsSync(resolve(rootDir, "assets/snack-bag.svg")), "assets/snack-bag.svg 必須存在");
+  assert.match(html, /class="footer-snack-btn"[\s\S]*?aria-label="守護乖乖"/);
+  assert.match(html, /class="footer-snack-btn"[\s\S]*?aria-expanded="false"/);
+  assert.match(html, /<img\s+src="assets\/snack-bag\.svg"\s+alt=""\s+width="36"\s+height="45">/);
+  assert.match(html, /class="footer-snack-say"[^>]*role="status"/);
+
+  assert.ok(portalJs.includes("今天也要乖喔！"), "portal.js 應包含乖乖對話框文字");
+  assert.ok(portalJs.includes("Escape"), "portal.js 應支援按 Esc 收起");
+  assert.ok(portalJs.includes("pointerdown"), "portal.js 應處理外部點擊以相容 Safari");
+
+  assert.match(portalCss, /\.footer-snack-btn\s*\{[\s\S]*?min-width:\s*44px;[\s\S]*?min-height:\s*44px;/);
+  assert.match(portalCss, /\.footer-snack-btn:focus-visible/);
+});

@@ -62,5 +62,10 @@
     "local": "assets/traffic-sign.webp",
     "brand": "assets/raster/traffic-sign.webp",
     "sha256": "56a90e81f1bb90f4fe55c5e15991bdc4ea8f340ab8087215636e608ebba7e485"
+  },
+  {
+    "local": "assets/snack-bag.svg",
+    "brand": "assets/mascots/snack-bag.svg",
+    "sha256": "d59cf3dc976e93da26c9f62cbf332e465cae4085a521fd7a46c18b9d37d48bf7"
   }
 ]

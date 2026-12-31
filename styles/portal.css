@@ -615,6 +615,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-right: auto;
   font-size: 0.875rem;
 }
 
@@ -622,6 +623,67 @@ body {
   display: block;
   width: auto;
   height: 24px;
+}
+
+/* 頁尾右側的綠色乖乖彩蛋，對話框用絕對定位才不會撐高頁尾或讓版面跳動 */
+.footer-snack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  order: 1;
+}
+
+.footer-snack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.footer-snack-btn:focus-visible {
+  outline: 3px solid var(--teal-ink);
+  outline-offset: 2px;
+}
+
+.footer-snack-btn img {
+  display: block;
+  width: 36px;
+  height: 45px;
+  transition: transform 160ms ease;
+}
+
+.footer-snack-btn:hover img {
+  transform: rotate(-5deg);
+}
+
+.footer-snack-say {
+  position: absolute;
+  /* 放在零食包上方，才不會蓋住旁邊的「鎖定這台裝置」 */
+  right: 0;
+  bottom: calc(100% + 2px);
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 96px);
+  font: 700 0.85rem / 1.4 var(--heading-font);
+  color: var(--charcoal);
+  z-index: 5;
+}
+
+.footer-snack-say:not(:empty) {
+  padding: 6px 12px;
+  border: 2px solid var(--charcoal);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(65, 65, 65, 0.14);
 }
 
 /* --------------------------------------------------------------------------
@@ -816,8 +878,10 @@ body {
   .pinned-group { gap: 10px; }
   .footer-brand { font-size: 13px; }
 }
-/* 減少動態效果｜依系統偏好停用定位線動畫和燈號淡入淡出。 */
+/* 減少動態效果｜依系統偏好停用定位線動畫、燈號淡入淡出與乖乖微傾效果。 */
 @media (prefers-reduced-motion: reduce) {
   .axis { animation: none; }
   .signal-lamp { transition: none; }
+  .footer-snack-btn img { transition: none; }
+  .footer-snack-btn:hover img { transform: none; }
 }
