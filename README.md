@@ -25,13 +25,17 @@ http://localhost:4173/?search=1
 
 快捷鍵：`/` 聚焦搜尋、`Enter` 開啟第一筆結果、`Esc` 清空搜尋。
 
+## 乖乖彩蛋
+
+登入後點頁尾右邊的綠色零食包，它會說「今天也要乖喔！」。再點一次、點別的地方或按 `Esc` 就收起。
+
 ## 檔案說明
 
-- `index.html`：頁面骨架（定位線、吉祥物橫幅、搜尋與紅綠燈路牌、常用、網站群組、頁尾與 QR 彈窗）。
+- `index.html`：頁面骨架（定位線、吉祥物橫幅、搜尋與紅綠燈路牌、常用、網站群組、頁尾綠色乖乖彩蛋與 QR 彈窗）。
 - `styles/portal.css`：版面與元件樣式，顏色引用 `styles/tokens.css`。
 - `links.js`：唯一的網址與功能門檻設定檔（`features` 與 `sites`）。
 - `portal-core.js`：純函式核心模組（排序、`searchFrom` 門檻判斷、環境標示、搜尋比對、常用釘選計算），供 `portal.js` 與單元測試共用。
-- `portal.js`：畫面渲染、剪貼簿複製、QR Code 彈窗、連線狀態輪詢與搜尋快捷鍵。
+- `portal.js`：畫面渲染、剪貼簿複製、QR Code 彈窗、連線狀態輪詢、搜尋快捷鍵與頁尾乖乖彩蛋互動。
 - `qrcode.js`：離線 QR Code 產生器。
 - `tests/`：自動化測試（`portal.test.js`、`portal-core.test.js`、`gate.test.js`、`fonts.test.js`、`share-meta.test.js`、`scaffold.test.js`）。
 

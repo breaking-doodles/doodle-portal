@@ -21,6 +21,7 @@ const CHECK_INTERVAL_MS = 60_000;
 const CHECK_TIMEOUT_MS = 5_000;
 const PIN_STORAGE_KEY = "doodle-portal:pinned:v1";
 const QR_LOGO_STORAGE_KEY = "doodle-portal:qr-logo:v1";
+const SNACK_MESSAGE = "今天也要乖喔！";
 
 const orderedSites = sortByOrder(sites);
 
@@ -864,8 +865,52 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
+/** 綁定頁尾乖乖彩蛋：點擊切換提示，再點一次、失焦、點外部或按 Esc 收起。 */
+function initGuardianSnack() {
+  const snackBtn = document.getElementById("snack-btn");
+  const snackSay = document.getElementById("snack-say");
+  if (!snackBtn || !snackSay) return;
+
+  let isOpen = false;
+
+  function setOpen(next) {
+    if (isOpen === next) return;
+    isOpen = next;
+    snackBtn.setAttribute("aria-expanded", String(next));
+    snackSay.textContent = next ? SNACK_MESSAGE : "";
+  }
+
+  snackBtn.addEventListener("click", () => {
+    setOpen(!isOpen);
+  });
+
+  snackBtn.addEventListener("blur", () => {
+    setOpen(false);
+  });
+
+  // Safari 點按鈕不會把焦點移到按鈕上，需要靠外部點擊、焦點移出和 Esc 收起。
+  document.addEventListener("pointerdown", (event) => {
+    if (isOpen && !snackBtn.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (isOpen && !snackBtn.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen) {
+      setOpen(false);
+    }
+  });
+}
+
 // 初始化頁面
 renderAll();
 initSearchControls();
+initGuardianSnack();
 checkAllSites();
 startStatusPolling();
