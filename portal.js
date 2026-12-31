@@ -49,7 +49,7 @@ const siteEnvState = new Map(
 );
 const siteStatusState = new Map(
   orderedSites
-    .filter((site) => Boolean(site.base))
+    .filter((site) => Boolean(site.base || site.baseProduction))
     .map((site) => [site.id, "checking"])
 );
 
@@ -745,6 +745,8 @@ async function checkAllSites() {
       const base = getSiteBase(site, env);
       if (!base) return;
       const state = await probeUrl(`${base}/`);
+      // 等待期間切換了測試／正式，這是切換前的結果，不能蓋掉現在的。
+      if (siteEnvState.get(site.id) !== env) return;
       siteStatusState.set(site.id, state);
       updateStatusDom();
     })
